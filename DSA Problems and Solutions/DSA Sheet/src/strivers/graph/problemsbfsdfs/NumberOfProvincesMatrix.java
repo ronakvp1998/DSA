@@ -146,6 +146,7 @@ public class NumberOfProvincesMatrix {
             if (!visited[city]) {
                 provinces++;                    // count province
                 dfs(city, isConnected, visited); // mark all connected cities
+//                bfs(city,isConnected,visited);
             }
         }
 
