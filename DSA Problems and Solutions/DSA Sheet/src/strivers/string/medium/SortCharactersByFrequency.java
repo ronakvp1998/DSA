@@ -32,8 +32,76 @@ package strivers.string.medium;
  * ============================================================================
  */
 import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 public class SortCharactersByFrequency {
+
+
+    /**
+     * ========================================================================
+     * Phase 2: Max-Heap (Priority Queue) - The "Refine it" stage.
+     * ========================================================================
+     * Detailed Intuition:
+     * Instead of sorting the entire list of unique characters at once, we can
+     * feed them into a Max-Heap (PriorityQueue in Java) ordered by their
+     * frequency. This is a classic pattern for "Top K" or frequency-based
+     * problems. We pop elements from the heap one by one; the heap guarantees
+     * that we will always poll the character with the highest remaining frequency.
+     * This method is particularly powerful if we only needed the "Top K" frequent
+     * elements, though here we need all of them.
+     * * Complexity Analysis:
+     * - Time Complexity: O(N + K log K). Counting takes O(N). Inserting K
+     * elements into the heap takes O(K log K). Polling them all takes
+     * O(K log K). Rebuilding the string takes O(N).
+     * - Space Complexity: O(N) Auxiliary Heap Space. O(K) for the HashMap and
+     * PriorityQueue, plus O(N) for the StringBuilder.
+     * ========================================================================
+     */
+    public static String frequencySortMaxHeap(String s) {
+        Map<Character, Integer> freqMap = new HashMap<>();
+        for (char c : s.toCharArray()) {
+            freqMap.put(c, freqMap.getOrDefault(c, 0) + 1);
+        }
+
+        // Max-Heap ordered by frequency
+        PriorityQueue<Character> pq = new PriorityQueue<>((a, b) -> freqMap.get(b) - freqMap.get(a));
+        pq.addAll(freqMap.keySet());
+
+        StringBuilder sb = new StringBuilder();
+        while (!pq.isEmpty()) {
+            char c = pq.poll();
+            int count = freqMap.get(c);
+            for (int i = 0; i < count; i++) {
+                sb.append(c);
+            }
+        }
+
+        return sb.toString();
+    }
+/*
+java 8 stream api code
+ */
+    public String frequencySort(String s) {
+        return s.chars()
+                .mapToObj(c -> (char) c)
+                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+                .entrySet()
+                .stream()
+                .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
+                .collect(
+                        StringBuilder::new,
+                        (sb, entry) -> {
+                            char ch = entry.getKey();
+                            long count = entry.getValue();
+                            for (long i = 0; i < count; i++) {
+                                sb.append(ch);
+                            }
+                        },
+                        StringBuilder::append
+                )
+                .toString();
+    }
 
     /**
      * ========================================================================
@@ -72,48 +140,6 @@ public class SortCharactersByFrequency {
         // Step 3: Build the result string
         StringBuilder sb = new StringBuilder();
         for (char c : chars) {
-            int count = freqMap.get(c);
-            for (int i = 0; i < count; i++) {
-                sb.append(c);
-            }
-        }
-
-        return sb.toString();
-    }
-
-    /**
-     * ========================================================================
-     * Phase 2: Max-Heap (Priority Queue) - The "Refine it" stage.
-     * ========================================================================
-     * Detailed Intuition:
-     * Instead of sorting the entire list of unique characters at once, we can
-     * feed them into a Max-Heap (PriorityQueue in Java) ordered by their
-     * frequency. This is a classic pattern for "Top K" or frequency-based
-     * problems. We pop elements from the heap one by one; the heap guarantees
-     * that we will always poll the character with the highest remaining frequency.
-     * This method is particularly powerful if we only needed the "Top K" frequent
-     * elements, though here we need all of them.
-     * * Complexity Analysis:
-     * - Time Complexity: O(N + K log K). Counting takes O(N). Inserting K
-     * elements into the heap takes O(K log K). Polling them all takes
-     * O(K log K). Rebuilding the string takes O(N).
-     * - Space Complexity: O(N) Auxiliary Heap Space. O(K) for the HashMap and
-     * PriorityQueue, plus O(N) for the StringBuilder.
-     * ========================================================================
-     */
-    public static String frequencySortMaxHeap(String s) {
-        Map<Character, Integer> freqMap = new HashMap<>();
-        for (char c : s.toCharArray()) {
-            freqMap.put(c, freqMap.getOrDefault(c, 0) + 1);
-        }
-
-        // Max-Heap ordered by frequency
-        PriorityQueue<Character> pq = new PriorityQueue<>((a, b) -> freqMap.get(b) - freqMap.get(a));
-        pq.addAll(freqMap.keySet());
-
-        StringBuilder sb = new StringBuilder();
-        while (!pq.isEmpty()) {
-            char c = pq.poll();
             int count = freqMap.get(c);
             for (int i = 0; i < count; i++) {
                 sb.append(c);

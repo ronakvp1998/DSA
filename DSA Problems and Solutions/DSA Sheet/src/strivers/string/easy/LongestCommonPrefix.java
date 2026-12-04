@@ -25,6 +25,54 @@ import java.util.Arrays;
 
 public class LongestCommonPrefix {
 
+
+    /**
+     * ========================================================================
+     * Phase 3: Lexicographical Sorting Trick - The "Perfect it" stage.
+     * ========================================================================
+     * Detailed Intuition:
+     * This is an elegant mathematical observation. If we sort the array of strings
+     * alphabetically (lexicographically), the strings that share the most characters
+     * will be grouped together. Conversely, the first string and the last string
+     * in the sorted array will be the most different from each other.
+     * Therefore, the longest common prefix for the *entire* array is simply the
+     * longest common prefix between just the *first* and *last* strings!
+     * We don't even need to look at the strings in the middle.
+     * * Complexity Analysis:
+     * - Time Complexity: O(N * M * log N), where N is the number of strings and
+     * M is the maximum length of a string. Sorting strings takes M comparisons
+     * per swap. Though technically a higher worst-case time bound than O(S),
+     * it is highly elegant, uses highly optimized internal Java sorting, and
+     * often performs incredibly well in interviews to show domain knowledge.
+     * - Space Complexity: O(log N) to O(N) Auxiliary Stack Space depending on
+     * the system's sorting algorithm (Timsort/Dual-Pivot Quicksort in Java),
+     * plus O(M) Heap Space to return the substring.
+     * ========================================================================
+     */
+    public static String longestCommonPrefixSorting(String[] strs) {
+        if (strs == null || strs.length == 0) return "";
+
+        // Step 1: Sort the array lexicographically
+        Arrays.sort(strs);
+
+        // Step 2: Grab the first and last strings
+        String first = strs[0];
+        String last = strs[strs.length - 1];
+
+        int idx = 0;
+        // Step 3: Compare characters of just the first and last strings
+        while (idx < first.length() && idx < last.length()) {
+            if (first.charAt(idx) == last.charAt(idx)) {
+                idx++;
+            } else {
+                break;
+            }
+        }
+
+        // Return the matched portion
+        return first.substring(0, idx);
+    }
+
     /**
      * ========================================================================
      * Phase 1: Brute Force Approach (Horizontal Scanning) - The "Think it" stage.
@@ -106,52 +154,6 @@ public class LongestCommonPrefix {
         return strs[0];
     }
 
-    /**
-     * ========================================================================
-     * Phase 3: Lexicographical Sorting Trick - The "Perfect it" stage.
-     * ========================================================================
-     * Detailed Intuition:
-     * This is an elegant mathematical observation. If we sort the array of strings
-     * alphabetically (lexicographically), the strings that share the most characters
-     * will be grouped together. Conversely, the first string and the last string
-     * in the sorted array will be the most different from each other.
-     * Therefore, the longest common prefix for the *entire* array is simply the
-     * longest common prefix between just the *first* and *last* strings!
-     * We don't even need to look at the strings in the middle.
-     * * Complexity Analysis:
-     * - Time Complexity: O(N * M * log N), where N is the number of strings and
-     * M is the maximum length of a string. Sorting strings takes M comparisons
-     * per swap. Though technically a higher worst-case time bound than O(S),
-     * it is highly elegant, uses highly optimized internal Java sorting, and
-     * often performs incredibly well in interviews to show domain knowledge.
-     * - Space Complexity: O(log N) to O(N) Auxiliary Stack Space depending on
-     * the system's sorting algorithm (Timsort/Dual-Pivot Quicksort in Java),
-     * plus O(M) Heap Space to return the substring.
-     * ========================================================================
-     */
-    public static String longestCommonPrefixSorting(String[] strs) {
-        if (strs == null || strs.length == 0) return "";
-
-        // Step 1: Sort the array lexicographically
-        Arrays.sort(strs);
-
-        // Step 2: Grab the first and last strings
-        String first = strs[0];
-        String last = strs[strs.length - 1];
-
-        int idx = 0;
-        // Step 3: Compare characters of just the first and last strings
-        while (idx < first.length() && idx < last.length()) {
-            if (first.charAt(idx) == last.charAt(idx)) {
-                idx++;
-            } else {
-                break;
-            }
-        }
-
-        // Return the matched portion
-        return first.substring(0, idx);
-    }
 
     /**
      * ========================================================================

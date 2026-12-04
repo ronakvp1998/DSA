@@ -93,6 +93,23 @@ public class LongestSubstringWithoutRepeatingChar {
         return maxLength;
     }
 
+    public int lengthOfLongestSubstring(String s) {
+        int l=0,r=0;
+        int freq[] = new int[182];
+        int n = s.length();
+        int maxLen = Integer.MIN_VALUE;
+        while (r < n){
+            freq[s.charAt(r)]++;
+            while (freq[s.charAt(r)] > 1){
+                freq[s.charAt(l)]--;
+                l++;
+            }
+            maxLen = Math.max(maxLen,r-l+1);
+            r++;
+        }
+        return maxLen == Integer.MIN_VALUE ? 0 : maxLen;
+    }
+
     /**
      * ======================================================================================
      * Phase 2: Brute Force Approach - The "Think It" Stage

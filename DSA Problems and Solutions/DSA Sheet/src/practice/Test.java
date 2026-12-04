@@ -1,58 +1,109 @@
 package practice;
 
+
+import java.util.HashMap;
+import java.util.Map;
+
 public class Test {
-    public static void main(String[] args) {
 
-    }
-
-    public String largestOddNumber(String num) {
-        for(int i = num.length()-1;i>=0;i--){
-            char c = num.charAt(i);
-            if((int) c % 2 != 0){
-                return num.substring(0,i+1);
-            }
-        }
-        return "";
-    }
-
-    public String reverseWords(String s) {
-        StringBuilder sb = new StringBuilder();
-        int i = s.length() - 1;
-        while (i >= 0){
-            while (i >= 0  && s.charAt(i) == ' '){
-                i--;
-            }
-            if(i < 0){
-                break;
-            }
-            int right = i;
-            while (i >= 0 && s.charAt(i) != ' ') {
-                i--;
-            }
-            if(sb.length() > 0){
-                sb.append(" ");
-            }
-            sb.append(s.substring(i+1,right+1));
-        }
-        return sb.toString();
-    }
-
-    public String removeOuterParentheses(String s) {
-        int dept = 0;
-        StringBuilder sb = new StringBuilder();
-        for(char c : s.toCharArray()){
-            if(c == '('){
-                if(dept > 0){
-                    sb.append(c);
+    public int totalFruit(int[] fruits) {
+        int l=0,r=0,maxCount=0,n=fruits.length;
+        Map<Integer,Integer> map = new HashMap<>();
+        while (r < n){
+            map.put(fruits[r],map.getOrDefault(fruits[r],0)+1);
+            while (map.size() > 2){
+                map.put(fruits[l],map.getOrDefault(fruits[l],0)-1);
+                if(map.get(fruits[l]) <= 0){
+                    map.remove(fruits[l]);
                 }
-                dept++;
-            }else{
-                dept--;
-                if(dept > 0){
-                    sb.append(c);
-                }
+                l++;
             }
+            maxCount = Math.max(maxCount,r-l+1);
+            r++;
         }
-        return sb.toString();
+        return maxCount;
     }
+
+    public int longestOnes(int[] nums, int k) {
+        int l=0,r=0;
+        int n = nums.length;
+        int maxCount =0;
+        int zeroCount = 0;
+        while (r < n){
+            if(nums[r] == 0){
+                zeroCount++;
+            }
+            if(zeroCount <= k){
+                maxCount = Math.max(maxCount,r-l+1);
+            }
+            while (zeroCount > k){
+                if(nums[l] == 0){
+                    zeroCount--;
+                }
+                l++;
+            }
+            r++;
+        }
+        return maxCount;
+    }
+
+    public int lengthOfLongestSubstring(String s) {
+        int l=0,r=0;
+        int freq[] = new int[182];
+        int n = s.length();
+        int maxLen = Integer.MIN_VALUE;
+        while (r < n){
+            freq[s.charAt(r)]++;
+            while (freq[s.charAt(r)] > 1){
+                freq[s.charAt(l)]--;
+                l++;
+            }
+            maxLen = Math.max(maxLen,r-l+1);
+            r++;
+        }
+        return maxLen == Integer.MIN_VALUE ? 0 : maxLen;
+    }
+
+    public int minSubArrayLen(int target, int[] nums) {
+        if(nums == null || nums.length == 0){
+            return 0;
+        }
+        int l=0,r=0,sum=0;
+        int minLen = Integer.MAX_VALUE;
+        int n = nums.length;
+        while (r < n){
+            sum += nums[r];
+            while (sum >= target){
+                minLen = Math.min(minLen,r-l+1);
+                sum -= nums[l];
+                l++;
+            }
+            r++;
+        }
+        return minLen == Integer.MAX_VALUE ? 0 : minLen;
+    }
+
+    public int numSubarraysWithSum(int[] nums, int goal) {
+        return longestSubArr(nums,goal) - longestSubArr(nums,goal-1);
+    }
+
+    // longest subarray with sum <= k
+    public int longestSubArr(int [] arr,int k){
+        int left=0,right=0;
+        int n = arr.length;
+        int sum = 0, count = 0;
+        while (right < n){
+            sum += arr[right];
+            while (left <= right && sum > k){
+                sum = sum - arr[left];
+                left++;
+            }
+            if(sum <= k){
+                count += right-left+1;
+            }
+            right++;
+        }
+        return count;
+    }
+
 }
