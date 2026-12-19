@@ -82,6 +82,31 @@ public class GroupAnagramsMasterclass {
         return new ArrayList<>(map.values());
     }
 
+    public List<List<String>> groupAnagrams1(String[] strs) {
+        return new ArrayList<>(
+                Arrays.stream(strs)
+                        .collect(Collectors.groupingBy(str -> {
+                            char[] chars = str.toCharArray();
+                            Arrays.sort(chars);
+                            return new String(chars);
+                        }))
+                        .values()
+        );
+    }
+
+    public List<List<String>> groupAnagrams2(String[] strs) {
+        return new ArrayList<>(
+                Arrays.stream(strs)
+                        .collect(Collectors.groupingBy(str -> {
+                            int[] count = new int[26];
+                            for (char c : str.toCharArray()) {
+                                count[c - 'a']++;
+                            }
+                            return Arrays.toString(count);
+                        }))
+                        .values()
+        );
+    }
     /**
      * ========================================================================
      * PHASE 2: BRUTE FORCE APPROACH

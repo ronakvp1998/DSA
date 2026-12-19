@@ -49,6 +49,8 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 public class FrequencyCounterMasterclass {
 
@@ -86,6 +88,43 @@ public class FrequencyCounterMasterclass {
         return frequencyMap;
     }
 
+    public Map<Integer, Integer> countFrequencyOptimal2(int[] arr) {
+        Map<Integer, Integer> freqMap = Arrays.stream(arr)
+                .boxed()
+                .collect(Collectors.groupingBy(
+                        Function.identity(),
+                        Collectors.summingInt(e -> 1)
+                ));
+        System.out.println(freqMap);
+        return freqMap;
+    }
+
+    public static void main1() {
+        String[] fruits = {"apple", "banana", "apple", "orange", "banana", "apple"};
+
+        Map<String, Long> frequencyMap = Arrays.stream(fruits)
+                .collect(Collectors.groupingBy(
+                        Function.identity(), // Key: the element itself (e -> e)
+                        Collectors.counting() // Value: count of occurrences
+                ));
+
+        System.out.println(frequencyMap);
+        // Output: {orange=1, banana=2, apple=3}
+    }
+
+    public static void main2() {
+        int[] numbers = {10, 20, 10, 30, 20, 10};
+
+        Map<Integer, Long> frequencyMap = Arrays.stream(numbers)
+                .boxed() // Converts IntStream to Stream<Integer>
+                .collect(Collectors.groupingBy(
+                        Function.identity(),
+                        Collectors.counting()
+                ));
+
+        System.out.println(frequencyMap);
+        // Output: {20=2, 10=3, 30=1}
+    }
     /**
      * ========================================================================
      * ### 2.2 Progressive Implementation Roadmap

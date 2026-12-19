@@ -35,43 +35,6 @@ public class ReverseWordsInString {
 
     /**
      * ========================================================================
-     * Phase 1: Brute Force / Built-in Methods - The "Think it" stage.
-     * ========================================================================
-     * Detailed Intuition:
-     * The simplest way to handle this in Java is to leverage the language's
-     * powerful built-in String methods. We can remove leading and trailing
-     * spaces using `trim()`, and then split the string into an array of words
-     * using a regular expression `\\s+` (which matches one or more spaces).
-     * Once we have the array of words, we simply iterate from the end of the
-     * array to the beginning, appending each word to a StringBuilder.
-     * * Complexity Analysis:
-     * - Time Complexity: O(N), where N is the length of the string. `trim()`,
-     * `split()`, and the final iteration all take linear time.
-     * - Space Complexity: O(N) Auxiliary Heap Space. The `split()` method
-     * creates a new array of strings, and the StringBuilder requires O(N)
-     * space to construct the final output.
-     * ========================================================================
-     */
-    public static String reverseWordsBuiltIn(String s) {
-        // Step 1: Trim leading/trailing spaces and split by 1 or more spaces
-        String[] words = s.trim().split("\\s+");
-
-        // Step 2: Use StringBuilder for efficient string concatenation
-        StringBuilder sb = new StringBuilder();
-
-        // Step 3: Iterate backwards through the array
-        for (int i = words.length - 1; i >= 0; i--) {
-            sb.append(words[i]);
-            if (i > 0) {
-                sb.append(" "); // Append space between words, but not at the end
-            }
-        }
-
-        return sb.toString();
-    }
-
-    /**
-     * ========================================================================
      * Phase 2: Two Pointers - The "Refine it" stage.
      * ========================================================================
      * Detailed Intuition:
@@ -124,6 +87,43 @@ public class ReverseWordsInString {
 
         return sb.toString();
     }
+    /**
+     * ========================================================================
+     * Phase 1: Brute Force / Built-in Methods - The "Think it" stage.
+     * ========================================================================
+     * Detailed Intuition:
+     * The simplest way to handle this in Java is to leverage the language's
+     * powerful built-in String methods. We can remove leading and trailing
+     * spaces using `trim()`, and then split the string into an array of words
+     * using a regular expression `\\s+` (which matches one or more spaces).
+     * Once we have the array of words, we simply iterate from the end of the
+     * array to the beginning, appending each word to a StringBuilder.
+     * * Complexity Analysis:
+     * - Time Complexity: O(N), where N is the length of the string. `trim()`,
+     * `split()`, and the final iteration all take linear time.
+     * - Space Complexity: O(N) Auxiliary Heap Space. The `split()` method
+     * creates a new array of strings, and the StringBuilder requires O(N)
+     * space to construct the final output.
+     * ========================================================================
+     */
+    public static String reverseWordsBuiltIn(String s) {
+        // Step 1: Trim leading/trailing spaces and split by 1 or more spaces
+        String[] words = s.trim().split("\\s+");
+
+        // Step 2: Use StringBuilder for efficient string concatenation
+        StringBuilder sb = new StringBuilder();
+
+        // Step 3: Iterate backwards through the array
+        for (int i = words.length - 1; i >= 0; i--) {
+            sb.append(words[i]);
+            if (i > 0) {
+                sb.append(" "); // Append space between words, but not at the end
+            }
+        }
+
+        return sb.toString();
+    }
+
 
     /**
      * ========================================================================

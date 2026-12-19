@@ -32,61 +32,18 @@ package strivers.string.medium;
  * ============================================================================
  */
 import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 public class SortCharactersByFrequency {
 
-    /**
-     * ========================================================================
-     * Phase 1: Brute Force / Standard Sorting - The "Think it" stage.
-     * ========================================================================
-     * Detailed Intuition:
-     * The most direct approach is to count the frequency of each character,
-     * store these unique characters in a list, and then sort that list using
-     * a custom comparator based on the frequencies.
-     * We use a HashMap to tally the occurrences. Then, we extract the keys
-     * into a List and sort it in descending order of their map values. Finally,
-     * we iterate through the sorted list and append each character to a
-     * StringBuilder as many times as its frequency dictates.
-     * * Complexity Analysis:
-     * - Time Complexity: O(N + K log K). Counting takes O(N) where N is the
-     * length of the string. Sorting the unique characters takes O(K log K),
-     * where K is the number of unique characters. String building takes O(N).
-     * Since K <= 62 (alphanumeric characters), K log K is practically O(1),
-     * making this effectively O(N) in reality, but strictly O(N + K log K).
-     * - Space Complexity: O(N) Auxiliary Heap Space. We need O(K) space for
-     * the HashMap and List. The StringBuilder will allocate O(N) heap space
-     * to construct the final string. Stack space is O(log K) for sorting.md.
-     * ========================================================================
-     */
-    public static String frequencySortStandard(String s) {
-        // Step 1: Count frequencies
-        Map<Character, Integer> freqMap = new HashMap<>();
-        for (char c : s.toCharArray()) {
-            freqMap.put(c, freqMap.getOrDefault(c, 0) + 1);
-        }
-
-        // Step 2: Store unique characters and sort them by frequency
-        List<Character> chars = new ArrayList<>(freqMap.keySet());
-        chars.sort((a, b) -> freqMap.get(b) - freqMap.get(a));
-
-        // Step 3: Build the result string
-        StringBuilder sb = new StringBuilder();
-        for (char c : chars) {
-            int count = freqMap.get(c);
-            for (int i = 0; i < count; i++) {
-                sb.append(c);
-            }
-        }
-
-        return sb.toString();
-    }
 
     /**
      * ========================================================================
      * Phase 2: Max-Heap (Priority Queue) - The "Refine it" stage.
      * ========================================================================
      * Detailed Intuition:
-     * Instead of sorting.md the entire list of unique characters at once, we can
+     * Instead of sorting the entire list of unique characters at once, we can
      * feed them into a Max-Heap (PriorityQueue in Java) ordered by their
      * frequency. This is a classic pattern for "Top K" or frequency-based
      * problems. We pop elements from the heap one by one; the heap guarantees
@@ -122,13 +79,82 @@ public class SortCharactersByFrequency {
 
         return sb.toString();
     }
+/*
+java 8 stream api code
+ */
+    public String frequencySort(String s) {
+        return s.chars()
+                .mapToObj(c -> (char) c)
+                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+                .entrySet()
+                .stream()
+                .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
+                .collect(
+                        StringBuilder::new,
+                        (sb, entry) -> {
+                            char ch = entry.getKey();
+                            long count = entry.getValue();
+                            for (long i = 0; i < count; i++) {
+                                sb.append(ch);
+                            }
+                        },
+                        StringBuilder::append
+                )
+                .toString();
+    }
+
+    /**
+     * ========================================================================
+     * Phase 1: Brute Force / Standard Sorting - The "Think it" stage.
+     * ========================================================================
+     * Detailed Intuition:
+     * The most direct approach is to count the frequency of each character,
+     * store these unique characters in a list, and then sort that list using
+     * a custom comparator based on the frequencies.
+     * We use a HashMap to tally the occurrences. Then, we extract the keys
+     * into a List and sort it in descending order of their map values. Finally,
+     * we iterate through the sorted list and append each character to a
+     * StringBuilder as many times as its frequency dictates.
+     * * Complexity Analysis:
+     * - Time Complexity: O(N + K log K). Counting takes O(N) where N is the
+     * length of the string. Sorting the unique characters takes O(K log K),
+     * where K is the number of unique characters. String building takes O(N).
+     * Since K <= 62 (alphanumeric characters), K log K is practically O(1),
+     * making this effectively O(N) in reality, but strictly O(N + K log K).
+     * - Space Complexity: O(N) Auxiliary Heap Space. We need O(K) space for
+     * the HashMap and List. The StringBuilder will allocate O(N) heap space
+     * to construct the final string. Stack space is O(log K) for sorting.
+     * ========================================================================
+     */
+    public static String frequencySortStandard(String s) {
+        // Step 1: Count frequencies
+        Map<Character, Integer> freqMap = new HashMap<>();
+        for (char c : s.toCharArray()) {
+            freqMap.put(c, freqMap.getOrDefault(c, 0) + 1);
+        }
+
+        // Step 2: Store unique characters and sort them by frequency
+        List<Character> chars = new ArrayList<>(freqMap.keySet());
+        chars.sort((a, b) -> freqMap.get(b) - freqMap.get(a));
+
+        // Step 3: Build the result string
+        StringBuilder sb = new StringBuilder();
+        for (char c : chars) {
+            int count = freqMap.get(c);
+            for (int i = 0; i < count; i++) {
+                sb.append(c);
+            }
+        }
+
+        return sb.toString();
+    }
 
     /**
      * ========================================================================
      * Phase 3: Bucket Sort (Array of Lists) - The "Perfect it" stage.
      * ========================================================================
      * Detailed Intuition:
-     * We can completely eliminate the O(K log K) sorting.md overhead by observing
+     * We can completely eliminate the O(K log K) sorting overhead by observing
      * a structural constraint: the maximum possible frequency of any character
      * is exactly the length of the string, N.
      * We can use "Bucket Sort". We create an array of Lists (or StringBuilders)

@@ -30,48 +30,6 @@ package strivers.string.easy;
  */
 public class LargestOddNumInString {
 
-    /**
-     * ========================================================================
-     * Phase 1: Brute Force Approach - The "Think it" stage.
-     * ========================================================================
-     * Detailed Intuition:
-     * The most intuitive way to solve this is to generate all possible
-     * substrings of the given string `num`. For each substring, we check if it
-     * represents an odd number (i.e., its last character is an odd digit).
-     * If it is, we compare its numerical value with our current maximum.
-     * * Note: Because `num` can be up to 10^5 characters long, converting these
-     * substrings to standard integer types (like `Long` or `BigInteger`) will
-     * either overflow or be computationally disastrous. We would have to compare
-     * strings based on length, then lexicographically.
-     * * Complexity Analysis:
-     * - Time Complexity: O(N^2) to generate substrings, plus O(N) for string
-     * creation and comparison, leading to O(N^3) overall. This will hit a
-     * Time Limit Exceeded (TLE) error for N = 10^5.
-     * - Space Complexity: O(N) auxiliary heap space for storing the maximum
-     * substring found so far.
-     * ========================================================================
-     */
-    public static String largestOddNumberBruteForce(String num) {
-        String maxOddStr = "";
-        int n = num.length();
-
-        for (int i = 0; i < n; i++) {
-            for (int j = i; j < n; j++) {
-                String sub = num.substring(i, j + 1);
-                // Check if the last digit is odd
-                char lastChar = sub.charAt(sub.length() - 1);
-                if ((lastChar - '0') % 2 != 0) {
-                    // Compare values: longer string is larger.
-                    // If lengths are equal, use lexicographical comparison.
-                    if (sub.length() > maxOddStr.length() ||
-                            (sub.length() == maxOddStr.length() && sub.compareTo(maxOddStr) > 0)) {
-                        maxOddStr = sub;
-                    }
-                }
-            }
-        }
-        return maxOddStr;
-    }
 
     /**
      * ========================================================================
@@ -114,6 +72,49 @@ public class LargestOddNumInString {
 
         // If we finish the loop without returning, there are no odd digits.
         return "";
+    }
+
+    /**
+     * ========================================================================
+     * Phase 1: Brute Force Approach - The "Think it" stage.
+     * ========================================================================
+     * Detailed Intuition:
+     * The most intuitive way to solve this is to generate all possible
+     * substrings of the given string `num`. For each substring, we check if it
+     * represents an odd number (i.e., its last character is an odd digit).
+     * If it is, we compare its numerical value with our current maximum.
+     * * Note: Because `num` can be up to 10^5 characters long, converting these
+     * substrings to standard integer types (like `Long` or `BigInteger`) will
+     * either overflow or be computationally disastrous. We would have to compare
+     * strings based on length, then lexicographically.
+     * * Complexity Analysis:
+     * - Time Complexity: O(N^2) to generate substrings, plus O(N) for string
+     * creation and comparison, leading to O(N^3) overall. This will hit a
+     * Time Limit Exceeded (TLE) error for N = 10^5.
+     * - Space Complexity: O(N) auxiliary heap space for storing the maximum
+     * substring found so far.
+     * ========================================================================
+     */
+    public static String largestOddNumberBruteForce(String num) {
+        String maxOddStr = "";
+        int n = num.length();
+
+        for (int i = 0; i < n; i++) {
+            for (int j = i; j < n; j++) {
+                String sub = num.substring(i, j + 1);
+                // Check if the last digit is odd
+                char lastChar = sub.charAt(sub.length() - 1);
+                if ((lastChar - '0') % 2 != 0) {
+                    // Compare values: longer string is larger.
+                    // If lengths are equal, use lexicographical comparison.
+                    if (sub.length() > maxOddStr.length() ||
+                            (sub.length() == maxOddStr.length() && sub.compareTo(maxOddStr) > 0)) {
+                        maxOddStr = sub;
+                    }
+                }
+            }
+        }
+        return maxOddStr;
     }
 
     /**

@@ -72,6 +72,29 @@ public class MoveZeroesMasterclass {
         }
     }
 
+    // same approach
+    public static void moveZeroes(int[] nums) {
+        if(nums == null || nums.length == 0){
+            return;
+        }
+        int i=0,j=0;
+        while (j < nums.length){
+            if(nums[j] != 0){
+                swap(nums,i,j);
+            }
+            if(nums[i] != 0){
+                i++;
+            }
+            j++;
+        }
+    }
+
+    public static void swap(int nums[],int i,int j){
+        int temp = nums[i];
+        nums[i] = nums[j];
+        nums[j] = temp;
+    }
+
     /**
      * ============================================================================
      * 2.2 PHASE 1: OPTIMAL APPROACH (Two Pointers / Swap Method)

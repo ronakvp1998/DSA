@@ -22,7 +22,7 @@ package strivers.string.medium;
  * PROGRESSIVE IMPLEMENTATION ROADMAP
  * ============================================================================
  */
-public class CountSubstrings {
+public class CountSubstringsKDistChar {
 
     /**
      * ========================================================================

@@ -1,4 +1,4 @@
-package strivers.arrays.easy;
+package strivers.arrays.medium;
 
 /**
  * ============================================================================

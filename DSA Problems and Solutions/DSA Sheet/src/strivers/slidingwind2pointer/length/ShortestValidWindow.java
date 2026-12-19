@@ -2,7 +2,7 @@ package strivers.slidingwind2pointer.length;
 
 /**
  * ============================================================================
- * DSA MASTERCLASS: Minimum Size Subarray Sum (Shortest Valid Window)
+ * DSA MASTERCLASS: 209. Minimum Size Subarray Sum (Shortest Valid Window)
  * ============================================================================
  *
  * 1. HEADER & PROBLEM CONTEXT
@@ -94,6 +94,28 @@ public class ShortestValidWindow {
             }
         }
 
+        return minLen == Integer.MAX_VALUE ? 0 : minLen;
+    }
+
+
+    //    min len subarray whose sum >= target
+    public int minSubArrayLen(int target, int[] nums) {
+        int minLen = Integer.MAX_VALUE,sum=0;
+        int l=0,r=0,n=nums.length;
+        while (r < n){
+            sum = sum + nums[r];
+            if(sum >= target){
+                minLen = Math.min(minLen,r-l+1);
+            }
+            while (sum >= target){
+                sum -= nums[l];
+                l++;
+                if(sum >= target){
+                    minLen = Math.min(minLen,r-l+1);
+                }
+            }
+            r++;
+        }
         return minLen == Integer.MAX_VALUE ? 0 : minLen;
     }
 

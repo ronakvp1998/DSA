@@ -23,6 +23,48 @@ package strivers.string.easy;
  */
 public class RotateString {
 
+
+    /**
+     * ========================================================================
+     * Phase 2: String Concatenation Trick - The "Perfect it" stage.
+     * ========================================================================
+     * Detailed Intuition:
+     * As a Senior Developer, we want to look for mathematical or structural
+     * invariants. Here is a beautiful observation:
+     * If you take a string `s` and append it to itself (`s + s`), the resulting
+     * doubled string will naturally contain *every single possible rotation* of `s`
+     * as a contiguous substring.
+     * * Example: s = "abcde"
+     * doubled = "abcde" + "abcde" = "abcdeabcde"
+     * * Let's look inside "abcdeabcde":
+     * - Shift 1 ("bcdea") is inside: a[bcdea]bcde
+     * - Shift 2 ("cdeab") is inside: ab[cdeab]cde
+     * - Shift 3 ("deabc") is inside: abc[deabc]de
+     * * Therefore, if `goal` is a valid rotation, and `s.length == goal.length`,
+     * then `goal` MUST be a substring of `s + s`. This reduces the entire problem
+     * to a single `contains()` check!
+     * * Complexity Analysis:
+     * - Time Complexity: O(N), where N is the length of string `s`. Concatenating
+     * `s + s` takes O(N). The `contains()` method (which calls `indexOf` under
+     * the hood) will take O(N) time in the average/practical case.
+     * - Space Complexity: O(N) Auxiliary Heap Space. We allocate memory exactly
+     * once to create the new `s + s` string (length 2N), which scales linearly
+     * with the input size. O(1) Auxiliary Stack Space.
+     * ========================================================================
+     */
+    public static boolean rotateStringOptimal(String s, String goal) {
+        // Step 1: A rotated string must have the exact same length.
+        if (s.length() != goal.length()) {
+            return false;
+        }
+
+        // Step 2: Concatenate 's' with itself.
+        String doubledString = s + s;
+
+        // Step 3: Check if the goal exists as a contiguous substring.
+        return doubledString.contains(goal);
+    }
+
     /**
      * ========================================================================
      * Phase 1: Brute Force Approach (Simulation) - The "Think it" stage.
@@ -68,47 +110,6 @@ public class RotateString {
         }
 
         return false;
-    }
-
-    /**
-     * ========================================================================
-     * Phase 2: String Concatenation Trick - The "Perfect it" stage.
-     * ========================================================================
-     * Detailed Intuition:
-     * As a Senior Developer, we want to look for mathematical or structural
-     * invariants. Here is a beautiful observation:
-     * If you take a string `s` and append it to itself (`s + s`), the resulting
-     * doubled string will naturally contain *every single possible rotation* of `s`
-     * as a contiguous substring.
-     * * Example: s = "abcde"
-     * doubled = "abcde" + "abcde" = "abcdeabcde"
-     * * Let's look inside "abcdeabcde":
-     * - Shift 1 ("bcdea") is inside: a[bcdea]bcde
-     * - Shift 2 ("cdeab") is inside: ab[cdeab]cde
-     * - Shift 3 ("deabc") is inside: abc[deabc]de
-     * * Therefore, if `goal` is a valid rotation, and `s.length == goal.length`,
-     * then `goal` MUST be a substring of `s + s`. This reduces the entire problem
-     * to a single `contains()` check!
-     * * Complexity Analysis:
-     * - Time Complexity: O(N), where N is the length of string `s`. Concatenating
-     * `s + s` takes O(N). The `contains()` method (which calls `indexOf` under
-     * the hood) will take O(N) time in the average/practical case.
-     * - Space Complexity: O(N) Auxiliary Heap Space. We allocate memory exactly
-     * once to create the new `s + s` string (length 2N), which scales linearly
-     * with the input size. O(1) Auxiliary Stack Space.
-     * ========================================================================
-     */
-    public static boolean rotateStringOptimal(String s, String goal) {
-        // Step 1: A rotated string must have the exact same length.
-        if (s.length() != goal.length()) {
-            return false;
-        }
-
-        // Step 2: Concatenate 's' with itself.
-        String doubledString = s + s;
-
-        // Step 3: Check if the goal exists as a contiguous substring.
-        return doubledString.contains(goal);
     }
 
     /**
