@@ -194,7 +194,7 @@ public class AggressiveCows {
         runTestCase(2, arr2, k2, 5);
 
         // Test Case 3: Edge Case - Exactly 2 cows
-        // Answer should be the distance between the first and last stall after sorting.
+        // Answer should be the distance between the first and last stall after sorting.md.
         int[] arr3 = {1, 2, 8, 4, 9};
         int k3 = 2;
         runTestCase(3, arr3, k3, 8); // Sorted: 1, 2, 4, 8, 9. 9-1 = 8.

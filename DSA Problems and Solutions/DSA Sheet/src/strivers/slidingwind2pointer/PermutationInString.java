@@ -25,7 +25,7 @@ import java.util.stream.Stream;
  * ============================================================================
  * * 2.2. PROGRESSIVE IMPLEMENTATION ROADMAP (Non-DP)
  * * Phase 1: Optimal Approach - Sliding Window with Constant Time Updates (The best approach).
- * Phase 2: Brute Force Approach - Substring sorting and comparison (The "Think it" stage).
+ * Phase 2: Brute Force Approach - Substring sorting.md and comparison (The "Think it" stage).
  * Phase 3: Alternative Approach - Standard Sliding Window with Array Equality.
  * ============================================================================
  */
@@ -153,10 +153,10 @@ public class PermutationInString {
      * it, and compares it to the sorted version of s1.
      * * Complexity Analysis:
      * - Time Complexity: O(L2 * L1 log L1). There are (L2 - L1 + 1) substrings.
-     * Extracting and sorting each takes O(L1 log L1). This will Time Out
+     * Extracting and sorting.md each takes O(L1 log L1). This will Time Out
      * for large constraints.
      * - Space Complexity: O(L1) Auxiliary Heap Space to hold the substrings
-     * and character arrays for sorting. O(1) Auxiliary Stack Space.
+     * and character arrays for sorting.md. O(1) Auxiliary Stack Space.
      * ========================================================================
      */
     public boolean checkInclusionBruteForce(String s1, String s2) {

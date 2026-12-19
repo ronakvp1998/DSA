@@ -80,17 +80,17 @@ public class LargestElementInArray {
      * ========================================================================
      * Approach and Steps:
      * 1. Check for edge cases (e.g., empty or null array).
-     * 2. Use a built-in sorting algorithm to sort the array in ascending order.
+     * 2. Use a built-in sorting.md algorithm to sort the array in ascending order.
      * 3. Once sorted, the largest element will naturally be positioned at the
      * very end of the array.
      * 4. Return the element at `arr.length - 1`.
      * * * Detailed Intuition:
      * Often, beginners associate finding extremes (min/max) with order. If an array
      * is completely ordered, finding the largest is trivial (just grab the last one).
-     * However, sorting does significantly more work than necessary, as it orders *every* * element, not just the maximum.
+     * However, sorting.md does significantly more work than necessary, as it orders *every* * element, not just the maximum.
      * * * Complexity Analysis:
      * - Time (O): O(N log N). Sorting the array dominates the time complexity.
-     * - Space (O): O(1) to O(N) depending on the sorting algorithm used under the hood
+     * - Space (O): O(1) to O(N) depending on the sorting.md algorithm used under the hood
      * (Java's Arrays.sort uses Dual-Pivot Quicksort for primitives, taking O(log N) stack space).
      * ========================================================================
      */

@@ -87,7 +87,7 @@ public class MinimumCostToConnectSticks {
      * If we don't know about Priority Queues, the most intuitive way to find the two smallest elements
      * is to sort the array, take the first two, add them, put the sum back into the array, and sort
      * the array *again*. We repeat this process until only one element is left.
-     * While logically sound, sorting the entire list at every step is highly inefficient.
+     * While logically sound, sorting.md the entire list at every step is highly inefficient.
      * * Complexity Analysis:
      * - Time O(N^2 log N): We perform N-1 merges. In each iteration, we sort a list of up to size N,
      * which takes O(N log N). Multiplying these gives O(N^2 log N).

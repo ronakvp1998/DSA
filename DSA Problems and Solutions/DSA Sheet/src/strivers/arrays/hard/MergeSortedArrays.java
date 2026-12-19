@@ -93,12 +93,12 @@ public class MergeSortedArrays {
      * the arrays are already sorted. Since nums1 has enough space at the end
      * to hold all elements of nums2, we can simply copy all elements of nums2
      * into the trailing zeros of nums1. Once both arrays are combined into one,
-     * we use a built-in sorting algorithm to sort the entire nums1 array.
+     * we use a built-in sorting.md algorithm to sort the entire nums1 array.
      *
      * Complexity Analysis:
-     * - Time Complexity: O((m + n) log(m + n)) -> Dominated by the sorting step.
+     * - Time Complexity: O((m + n) log(m + n)) -> Dominated by the sorting.md step.
      * - Space Complexity: O(1) or O(log(m + n)) -> Depending on the underlying
-     *   sorting algorithm (Java uses Dual-Pivot Quicksort for primitives which
+     *   sorting.md algorithm (Java uses Dual-Pivot Quicksort for primitives which
      *   takes logarithmic stack space).
      */
     public static void mergeBruteForce(int[] nums1, int m, int[] nums2, int n) {

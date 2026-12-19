@@ -39,7 +39,7 @@ public class ReplaceElementsByRank {
      * in the heap, we can continuously poll the smallest element. We maintain a 'current rank'
      * counter. If the polled element is greater than the previously polled element, it belongs
      * to the next rank tier, so we increment the counter. We then place this rank into the result
-     * array at the element's original index. This avoids fully sorting a secondary array while
+     * array at the element's original index. This avoids fully sorting.md a secondary array while
      * handling duplicates seamlessly.
      * * Complexity Analysis:
      * - Time Complexity: O(N log N) - Inserting N elements into the Priority Queue takes O(N log N),
@@ -52,7 +52,7 @@ public class ReplaceElementsByRank {
     public static int[] optimalApproachPQ(int[] arr) {
         if (arr == null || arr.length == 0) return new int[0];
 
-        // Min-Heap sorting primarily by value.
+        // Min-Heap sorting.md primarily by value.
         // Array structure inside PQ: [elementValue, originalIndex]
         PriorityQueue<int[]> minHeap = new PriorityQueue<>((a, b) -> Integer.compare(a[0], b[0]));
 
@@ -121,7 +121,7 @@ public class ReplaceElementsByRank {
      * ==============================================================================================
      * Detailed Intuition:
      * We can leverage the Java 8 Stream API to write highly declarative code. The logic remains
-     * similar to standard sorting: we extract all unique elements, sort them, and map them to their
+     * similar to standard sorting.md: we extract all unique elements, sort them, and map them to their
      * respective ranks (1 to M) in a HashMap. Finally, we map the original array elements to their
      * ranks using this map. This is often the preferred approach in enterprise codebases due to
      * its readability and lack of boilerplate.

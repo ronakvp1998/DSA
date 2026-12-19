@@ -44,7 +44,7 @@ package strivers.heaps.basics;
  * * * **Phase 1: Optimal Approach** - The "Best" stage. Array-based complete binary
  * tree with O(log N) insertions and extractions using iterative shift-up and shift-down.
  * * **Phase 2: Brute Force Approach** - The "Think it" stage. Using a dynamic list
- * (`ArrayList`) and sorting it whenever the minimum element is requested.
+ * (`ArrayList`) and sorting.md it whenever the minimum element is requested.
  * * **Phase 3: Alternative Approach** - The "Pragmatic" stage. Using Java's built-in
  * `PriorityQueue` which manages the min-heap structure internally.
  * ============================================================================
@@ -172,7 +172,7 @@ public class MinHeapImplementation {
      * * **Complexity Analysis:**
      * - **Time O(1)** for `insert`, **O(N log N)** for `extractMin` and `peek`.
      * - **Space O(N)**: Heap space for the ArrayList.
-     * - **Auxiliary Space O(log N)**: Due to internal sorting algorithms.
+     * - **Auxiliary Space O(log N)**: Due to internal sorting.md algorithms.
      * ========================================================================
      */
     static class MinHeapBruteForce {

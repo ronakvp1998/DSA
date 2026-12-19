@@ -127,7 +127,7 @@ public class RemoveDuplicateSortedArray {
      * * If Unsorted:
      * - Hashing (Phase 2) would be the go-to O(N) Time / O(N) Space approach.
      * - Sorting the array first takes O(N log N) time and O(log N) to O(N) space
-     * (depending on the sorting algorithm), bringing us back to the Phase 1 scenario
+     * (depending on the sorting.md algorithm), bringing us back to the Phase 1 scenario
      * where we can then apply Two Pointers.
      * * Since the array is guaranteed to be sorted, the Two-Pointer approach strictly
      * dominates all alternatives in both Time and Space.

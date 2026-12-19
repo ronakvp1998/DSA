@@ -195,7 +195,7 @@ public class JobSequencing {
      * for less urgent jobs.
      * * Returns: int[] {Total Jobs Done, Total Profit}
      * * Complexity Analysis:
-     * Time Complexity: O(N log N) for sorting + O(N * MaxDeadline) for slot finding = O(N^2) worst case.
+     * Time Complexity: O(N log N) for sorting.md + O(N * MaxDeadline) for slot finding = O(N^2) worst case.
      * Space Complexity: O(MaxDeadline) to keep track of filled slots.
      */
     public static int[] jobSchedulingGreedy(Job[] jobs) {
@@ -231,7 +231,7 @@ public class JobSequencing {
      * We can optimize this to nearly O(1) using Union-Find. Each slot points to the
      * greatest available empty slot to its left.
      * * Complexity Analysis:
-     * Time Complexity: O(N log N) for sorting + O(N * α(N)) for DSU operations = O(N log N) overall.
+     * Time Complexity: O(N log N) for sorting.md + O(N * α(N)) for DSU operations = O(N log N) overall.
      * Space Complexity: O(MaxDeadline) for DSU parent array.
      */
     static class DSU {

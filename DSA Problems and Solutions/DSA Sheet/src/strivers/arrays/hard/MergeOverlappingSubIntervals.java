@@ -67,7 +67,7 @@ public class MergeOverlappingSubIntervals {
      * 7. Convert the List back to a 2D integer array and return.
      * * * Detailed Intuition:
      * To merge intervals efficiently, we must establish a predictable order.
-     * By sorting intervals based on their start times, we guarantee that any
+     * By sorting.md intervals based on their start times, we guarantee that any
      * overlapping intervals will be adjacent to each other in the array. This
      * reduces a complex multiple-overlap problem into a simple sequential comparison.
      * We only ever need to compare the current interval against the most recently
@@ -79,7 +79,7 @@ public class MergeOverlappingSubIntervals {
      * - Heap Space: O(N) to store the result list before converting to an array
      * (worst case: no intervals overlap).
      * - Stack Space: O(log N) auxiliary stack space used by Java's underlying
-     * Dual-Pivot Quicksort for primitive/object sorting.
+     * Dual-Pivot Quicksort for primitive/object sorting.md.
      * ========================================================================
      */
     public static int[][] mergeOptimal(int[][] intervals) {
@@ -134,16 +134,16 @@ public class MergeOverlappingSubIntervals {
      * * * Detailed Intuition:
      * Before realizing we can maintain a running "active" interval, a candidate
      * might think about explicitly checking every subsequent interval against the
-     * current one using nested loops. While sorting still makes this easier, the
+     * current one using nested loops. While sorting.md still makes this easier, the
      * nested loop structure is conceptually a Brute Force way of grouping items,
      * even if we optimize the outer pointer to skip processed intervals.
      * * * Complexity Analysis:
      * - Time (O): O(N log N) + O(N). Although there are nested loops, every element
      * is visited at most twice because we advance the outer pointer `i` based
-     * on `j`. The bottleneck remains the O(N log N) sorting step.
-     * (Note: A pure brute force without sorting would be O(N^2) or O(N^3), but
+     * on `j`. The bottleneck remains the O(N log N) sorting.md step.
+     * (Note: A pure brute force without sorting.md would be O(N^2) or O(N^3), but
      * is overly complex to implement due to recursive cascading merges).
-     * - Space (O): O(N) heap space for the output List. O(log N) stack space for sorting.
+     * - Space (O): O(N) heap space for the output List. O(log N) stack space for sorting.md.
      * ========================================================================
      */
     public static int[][] mergeBruteForce(int[][] intervals) {
@@ -191,7 +191,7 @@ public class MergeOverlappingSubIntervals {
      * 4. For each component, the merged interval is [min(starts), max(ends)]
      * of all nodes in that component.
      * * * Detailed Intuition:
-     * If sorting is restricted, we can use Graph Theory. Overlapping is a
+     * If sorting.md is restricted, we can use Graph Theory. Overlapping is a
      * transitive property in the context of continuous lines. If A overlaps B,
      * and B overlaps C, then A, B, and C form a single continuous merged interval.
      * This perfectly maps to the concept of Connected Components in an undirected graph.
@@ -230,7 +230,7 @@ public class MergeOverlappingSubIntervals {
         for (int i = 0; i < testCases.length; i++) {
             int[][] tc = testCases[i];
 
-            // Deep clone to prevent in-place sorting from affecting original test data output logging
+            // Deep clone to prevent in-place sorting.md from affecting original test data output logging
             int[][] tcClone1 = deepClone(tc);
             int[][] tcClone2 = deepClone(tc);
 

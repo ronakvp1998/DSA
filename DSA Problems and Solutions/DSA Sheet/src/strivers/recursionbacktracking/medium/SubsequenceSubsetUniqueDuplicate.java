@@ -16,10 +16,10 @@ import java.util.stream.Stream;
  *
  * **Core Definitions:**
  * - **Subsequence:** Maintains the original relative order of elements. "ac" is a valid
- *   subsequence of "abc", but "ca" is not. Therefore, sorting the input is strictly forbidden
+ *   subsequence of "abc", but "ca" is not. Therefore, sorting.md the input is strictly forbidden
  *   if you must maintain subsequences.
  * - **Subset:** A mathematical collection where order does not matter. {a, c} is the exact
- *   same subset as {c, a}. Therefore, sorting the input is allowed and encouraged to group duplicates.
+ *   same subset as {c, a}. Therefore, sorting.md the input is allowed and encouraged to group duplicates.
  *
  * **Examples:**
  * - Input: "aab"
@@ -107,7 +107,7 @@ public class SubsequenceSubsetUniqueDuplicate {
      *
      * **Detailed Intuition:**
      * If the input is "aab" and you want unique subsequences, you CANNOT sort the string
-     * because sorting destroys the original sequence order (e.g., "bca" becomes "abc",
+     * because sorting.md destroys the original sequence order (e.g., "bca" becomes "abc",
      * which ruins the subsequences). Therefore, you must use the standard Pick/Don't Pick
      * logic but store the results in a `HashSet` to silently swallow and filter out duplicates.
      *
@@ -143,7 +143,7 @@ public class SubsequenceSubsetUniqueDuplicate {
      * compared to the `HashSet` approach.
      *
      * **Complexity Analysis:**
-     * - **Time Complexity:** $O(N \log N)$ for sorting + $O(N \cdot 2^N)$ for generation.
+     * - **Time Complexity:** $O(N \log N)$ for sorting.md + $O(N \cdot 2^N)$ for generation.
      * - **Space Complexity:** $O(N)$ auxiliary stack space + $O(N \cdot 2^N)$ heap space.
      */
     public List<String> uniqueSubsets(String str) {

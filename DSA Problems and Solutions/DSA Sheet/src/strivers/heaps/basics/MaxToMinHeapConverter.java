@@ -107,8 +107,8 @@ public class MaxToMinHeapConverter {
      * * Complexity Analysis:
      * - Time: O(N log N) - Dominated by the Dual-Pivot Quicksort algorithm
      * used by `Arrays.sort()` for primitive arrays.
-     * - Space: O(log N) - Auxiliary stack space used by the sorting recursion
-     * tree. O(1) heap space since sorting is done in-place.
+     * - Space: O(log N) - Auxiliary stack space used by the sorting.md recursion
+     * tree. O(1) heap space since sorting.md is done in-place.
      * ========================================================================
      */
     public static void convertBruteForce(int[] arr) {

@@ -22,7 +22,7 @@ package ctobhaiya.heaps;
  * Example 1:
  * Input: nums = [5,2,3,1]
  * Output: [1,2,3,5]
- * Explanation: After sorting the array, the positions of some numbers are not changed
+ * Explanation: After sorting.md the array, the positions of some numbers are not changed
  * (for example, 2 and 3), while the positions of other numbers are   changed (5 and 1).
  * * Example 2:
  * Input: nums = [5,1,1,2,0,0]
@@ -102,7 +102,7 @@ public class HeapSortMasterclass {
      * For any node at index `i`:
      * - Left child is at `2*i + 1`
      * - Right child is at `2*i + 2`
-     * * We use a MAX-HEAP instead of a Min-Heap. Why? Because sorting in ascending order
+     * * We use a MAX-HEAP instead of a Min-Heap. Why? Because sorting.md in ascending order
      * means the largest elements should be placed at the end of the array. A Max-Heap
      * gives us O(1) access to the maximum element (at index 0). We can swap index 0
      * with the end of the array, effectively putting the max element in its final sorted

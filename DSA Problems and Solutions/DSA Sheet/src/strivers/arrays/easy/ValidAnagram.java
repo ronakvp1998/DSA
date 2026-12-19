@@ -95,7 +95,7 @@ public class ValidAnagram {
      * character sequences must become identical.
      *
      * Complexity Analysis:
-     * - Time Complexity: O(N log N) dominated by the sorting algorithm
+     * - Time Complexity: O(N log N) dominated by the sorting.md algorithm
      *   (Dual-Pivot Quicksort for primitives in Java).
      * - Space Complexity: O(N) auxiliary space. In Java, Strings are immutable,
      *   so `toCharArray()` creates a new array of size N for each string.

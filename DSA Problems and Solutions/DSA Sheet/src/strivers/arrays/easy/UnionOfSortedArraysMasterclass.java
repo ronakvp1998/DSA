@@ -161,7 +161,7 @@ public class UnionOfSortedArraysMasterclass {
      * because it ignores the initial sorted state.
      *
      * Complexity Analysis:
-     * - Time Complexity: O((N + M) log(N + M)) due to the sorting operation.
+     * - Time Complexity: O((N + M) log(N + M)) due to the sorting.md operation.
      * - Space Complexity: O(N + M) auxiliary heap space for Stream evaluations.
      */
     public List<Integer> findUnionStreams(int[] arr1, int[] arr2) {

@@ -68,8 +68,8 @@ public class Sum4Problem {
      * array where the Two-Pointer technique thrives. Sorting elegantly solves the
      * "unique combinations only" constraint by grouping identical numbers together.
      * * Complexity Analysis:
-     * - Time (O): O(N log N) for sorting + O(N^3) for the nested loops = O(N^3).
-     * - Space (O): O(1) auxiliary space (excluding the output list). The sorting
+     * - Time (O): O(N log N) for sorting.md + O(N^3) for the nested loops = O(N^3).
+     * - Space (O): O(1) auxiliary space (excluding the output list). The sorting.md
      * algorithm (e.g., Dual-Pivot Quicksort) may use O(log N) to O(N) stack space.
      * ========================================================================
      */

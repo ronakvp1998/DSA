@@ -58,9 +58,9 @@ public class FractionalKnapsack {
      * APPROACH: GREEDY (Sort by Value/Weight Ratio)
      * ----------------------------------------------------------------------
      * COMPLEXITY:
-     * - Time: O(N log N) for sorting the array + O(N) to iterate through it.
+     * - Time: O(N log N) for sorting.md the array + O(N) to iterate through it.
      * Total Time Complexity = O(N log N).
-     * - Space: O(1) auxiliary space (ignoring the space used by the sorting algorithm).
+     * - Space: O(1) auxiliary space (ignoring the space used by the sorting.md algorithm).
      * * @param arr Array of Items (each containing value and weight).
      * @param capacity Maximum weight the knapsack can hold.
      * @return The maximum total value as a double.

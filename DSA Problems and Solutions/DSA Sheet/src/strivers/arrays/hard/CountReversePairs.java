@@ -62,7 +62,7 @@ public class CountReversePairs {
      * 4. Perform the standard merge operation to keep the array sorted for the
      * higher-level recursive calls.
      * * * Detailed Intuition:
-     * We transition from an O(N^2) naive check to O(N log N) by exploiting sorting.
+     * We transition from an O(N^2) naive check to O(N log N) by exploiting sorting.md.
      * If the subarrays are sorted, and we know `left[i] > 2 * right[j]`, then all
      * subsequent elements in the left array (which are greater than or equal to `left[i]`)
      * will ALSO be strictly greater than `2 * right[j]`. This monotonically increasing

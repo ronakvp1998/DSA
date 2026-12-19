@@ -7,7 +7,7 @@ import java.util.List;
  * Problem Statement:
  * Sort a queue (or list) using recursion.
  * We are not allowed to use loops or any extra data structures,
- * only recursion for both sorting and inserting elements in order.
+ * only recursion for both sorting.md and inserting elements in order.
  *
  * Approach:
  * 1. Recursively remove the last element until the list becomes empty.

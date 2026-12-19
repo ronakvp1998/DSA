@@ -46,7 +46,7 @@ public class GroupAnagramsMasterclass {
      * PHASE 1: OPTIMAL APPROACH (Frequency Count Hashing)
      * ========================================================================
      * * Detailed Intuition:
-     * Instead of sorting the string to find a common key (which takes K log K time),
+     * Instead of sorting.md the string to find a common key (which takes K log K time),
      * we can build a unique key by counting the frequency of each character.
      * Since the problem constrains characters to lowercase English letters,
      * we can use a fixed integer array of size 26.
@@ -151,7 +151,7 @@ public class GroupAnagramsMasterclass {
      * - Time Complexity: O(N * K log K). We iterate through N strings. For each,
      * we convert to a char array and sort it, which takes O(K log K) time.
      * - Space Complexity: O(N * K) for the resultant lists, Map structure,
-     * and the intermediate character arrays during sorting.
+     * and the intermediate character arrays during sorting.md.
      */
     public List<List<String>> groupAnagramsSortingStream(String[] strs) {
         if (strs == null || strs.length == 0) return new ArrayList<>();
@@ -169,6 +169,20 @@ public class GroupAnagramsMasterclass {
                 ).values()
         );
     }
+
+    public List<List<String>> groupAnagrams2(String[] strs) {
+        if (strs == null || strs.length == 0) return new ArrayList<>();
+
+        Map<String,List<String>> res = Arrays.stream(strs)
+                .collect(Collectors.groupingBy(e -> {
+                    char[] chars = e.toCharArray();
+                    Arrays.sort(chars);
+                    return new String(chars);
+        }));
+
+        return new ArrayList<>(res.values());
+    }
+
 
     /**
      * ========================================================================

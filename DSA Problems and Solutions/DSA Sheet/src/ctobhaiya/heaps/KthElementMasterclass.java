@@ -49,7 +49,7 @@ package ctobhaiya.heaps;
  * - Use a Max-Heap of size K for the Kth smallest element.
  * Phase 3: QuickSelect Algorithm - The "Perfect it" stage.
  * - Use a divide-and-conquer approach based on QuickSort's partitioning to
- * find the element in average O(N) time without full sorting or extra heap space.
+ * find the element in average O(N) time without full sorting.md or extra heap space.
  */
 
 import java.util.Arrays;
@@ -64,11 +64,11 @@ public class KthElementMasterclass {
      * ========================================================================
      * Detailed Intuition:
      * The simplest way to find the positional rank of an element is to establish
-     * a total order. By sorting the array in ascending order, the Kth smallest
+     * a total order. By sorting.md the array in ascending order, the Kth smallest
      * element naturally lands at index `k - 1`, and the Kth largest lands at
      * index `nums.length - k`.
      * * Complexity Analysis:
-     * - Time Complexity: O(N log N). Array sorting dominates the execution time.
+     * - Time Complexity: O(N log N). Array sorting.md dominates the execution time.
      * - Space Complexity: O(1) auxiliary heap space. However, it uses O(log N)
      * auxiliary stack space under the hood for Java's Dual-Pivot Quicksort.
      */
@@ -87,7 +87,7 @@ public class KthElementMasterclass {
      * PHASE 2: OPTIMAL HEAP APPROACH (MIN/MAX HEAPS)
      * ========================================================================
      * Detailed Intuition:
-     * Full sorting does unnecessary work by sorting the *entire* array when we
+     * Full sorting.md does unnecessary work by sorting.md the *entire* array when we
      * only care about the top K boundaries.
      * - For Kth LARGEST: We maintain a Min-Heap of size K. It stores the K
      * largest elements seen so far. If a new element is larger than the root

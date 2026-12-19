@@ -64,7 +64,7 @@ package ctobhaiya.heaps;
  * - Repeatedly sort the list, remove the last two elements (the largest), and
  * insert their difference back into the list if it's greater than 0.
  * * Phase 2: Optimal Approach (Priority Queue / Max-Heap) - The "Perfect it" stage.
- * - Use a Max-Heap to maintain the dynamic sorting of stones.
+ * - Use a Max-Heap to maintain the dynamic sorting.md of stones.
  * - Poll the top two elements, compute the difference, and push back if needed.
  * * Phase 3: Alternative Approach (Bucket/Counting Sort) - The "Domain Expert" stage.
  * - Given the tight constraint (stones[i] <= 1000), use an array as buckets
@@ -93,7 +93,7 @@ public class LastStoneWeightMasterclass {
      * - Time Complexity: O(N^2 log N). We have at most N iterations. In each
      * iteration, we sort a list of size up to N, taking O(N log N) time.
      * - Space Complexity: O(N) auxiliary heap space to store the stones in an
-     * ArrayList. O(log N) auxiliary stack space used by the sorting algorithm
+     * ArrayList. O(log N) auxiliary stack space used by the sorting.md algorithm
      * under the hood.
      */
     public static int lastStoneWeightBruteForce(int[] stones) {

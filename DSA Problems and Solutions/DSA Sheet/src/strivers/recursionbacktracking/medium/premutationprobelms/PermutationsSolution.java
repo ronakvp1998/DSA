@@ -172,7 +172,7 @@ public class PermutationsSolution {
      * PHASE 3: Alternative Approach - Iterative (Next Permutation Algorithm)
      * ============================================================================
      * Detailed Intuition:
-     * This relies on lexicographical ordering. We start by sorting the array to
+     * This relies on lexicographical ordering. We start by sorting.md the array to
      * get the absolutely smallest permutation. Then, we repeatedly find the "next
      * greater permutation" until the array is sorted in descending order.
      *

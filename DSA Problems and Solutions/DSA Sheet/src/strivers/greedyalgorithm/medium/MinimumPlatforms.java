@@ -25,7 +25,7 @@ package strivers.greedyalgorithm.medium;
  * ==================================================================================================
  * Instead of tracking specific trains, we only care about the chronological timeline of "events"
  * (an arrival is a +1 to platforms, a departure is a -1 to platforms).
- * * By sorting the arrival and departure arrays INDEPENDENTLY, we lose track of which departure
+ * * By sorting.md the arrival and departure arrays INDEPENDENTLY, we lose track of which departure
  * belongs to which arrival. BUT THAT DOESN'T MATTER! We only care about how many trains are
  * physically at the station at any given time.
  * * We use two pointers to traverse the sorted arrays. If the next chronological event is an

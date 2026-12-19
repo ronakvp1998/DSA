@@ -72,14 +72,14 @@ public class KthLargestElement {
      * PHASE 2: BRUTE FORCE APPROACH (Sorting)
      * ========================================================================
      * Detailed Intuition:
-     * The "Think it" stage naturally points to sorting. If the array is sorted
+     * The "Think it" stage naturally points to sorting.md. If the array is sorted
      * in ascending order, the largest element is at the end (index N-1), the
      * second largest is at index N-2, and thus the Kth largest element sits
      * exactly at index `N - K`.
      * * Complexity Analysis:
-     * - Time: O(N log N) - Dominated by the standard sorting algorithm.
+     * - Time: O(N log N) - Dominated by the standard sorting.md algorithm.
      * - Space: O(1) heap space (if sorted in-place like Quicksort/Heapsort)
-     * but O(log N) auxiliary stack space for the sorting recursion.
+     * but O(log N) auxiliary stack space for the sorting.md recursion.
      * ========================================================================
      */
     public static int findKthLargestBruteForce(int[] nums, int k) {

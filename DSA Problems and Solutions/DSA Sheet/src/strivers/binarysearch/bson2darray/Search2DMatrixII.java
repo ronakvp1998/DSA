@@ -37,7 +37,7 @@ public class Search2DMatrixII {
      * * APPROACH & STEPS:
      * We cannot flatten this matrix like a 1D array because the end of one row
      * is NOT guaranteed to be smaller than the start of the next row. Instead,
-     * we leverage both sorting properties by starting at a corner where we can
+     * we leverage both sorting.md properties by starting at a corner where we can
      * make definitive binary decisions: the top-right (or bottom-left).
      * * 1. Initialize pointers at the top-right corner: `row = 0`, `col = n - 1`.
      * 2. Loop while `row` is within matrix bounds (row < m) and `col` is valid (col >= 0).
@@ -129,9 +129,9 @@ public class Search2DMatrixII {
      * 3. If it falls within the bounds, run a binary search on `matrix[i]`.
      * 4. If binary search finds the target, return true.
      * * * DETAILED INTUITION:
-     * This steps up from the brute force by acknowledging the horizontal sorting
+     * This steps up from the brute force by acknowledging the horizontal sorting.md
      * constraint. While it skips elements faster than a linear scan, it fails
-     * to utilize the vertical sorting constraint fully, making it slower than
+     * to utilize the vertical sorting.md constraint fully, making it slower than
      * the optimal O(m+n) approach.
      * * * COMPLEXITY ANALYSIS:
      * - Time Complexity: O(m * log n). We potentially perform a binary search

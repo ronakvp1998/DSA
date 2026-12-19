@@ -68,7 +68,7 @@ public class MedianOfRowWiseSortedMatrix {
      * This relies on a profound monotonic property: as we pick larger numbers,
      * the count of elements in the matrix that are `<= number` strictly increases.
      * By counting how many elements are smaller than our guess, we logically
-     * converge onto the exact median value without ever sorting the full dataset.
+     * converge onto the exact median value without ever sorting.md the full dataset.
      * * * COMPLEXITY ANALYSIS:
      * - Time Complexity: O(M * log(Max - Min) * log(N)). The outer binary search
      * runs log(Max - Min) times. Inside, we iterate over M rows, and for each row,
@@ -133,7 +133,7 @@ public class MedianOfRowWiseSortedMatrix {
      * * APPROACH & STEPS:
      * 1. Create a 1D integer array of size M * N.
      * 2. Flatten the entire 2D matrix into this 1D array using a nested loop.
-     * 3. Sort the 1D array using the built-in sorting algorithm.
+     * 3. Sort the 1D array using the built-in sorting.md algorithm.
      * 4. Return the element at the middle index: `(M * N) / 2`.
      * * * DETAILED INTUITION:
      * This is the literal translation of the problem statement's explanation
@@ -142,7 +142,7 @@ public class MedianOfRowWiseSortedMatrix {
      * and a suboptimal time complexity.
      * * * COMPLEXITY ANALYSIS:
      * - Time Complexity: O(M * N * log(M * N)). Flattening takes O(M * N),
-     * sorting the flattened array takes O(K log K) where K = M * N.
+     * sorting.md the flattened array takes O(K log K) where K = M * N.
      * - Space Complexity: O(M * N) to store the flattened array.
      * - Auxiliary Stack Space: O(log(M * N)) for Quicksort recursion tree.
      * - Heap Space: O(M * N) for array instantiation.
@@ -224,11 +224,11 @@ public class MedianOfRowWiseSortedMatrix {
         System.out.println("Running Median of Row Wise Sorted Matrix Test Suite...\n");
 
         // Test Case 1: Standard case (from Example 1)
-        // Adjusting example to reflect actual row-wise sorting
+        // Adjusting example to reflect actual row-wise sorting.md
         int[][] matrix1 = {
                 {1, 4, 9},
                 {2, 5, 6},
-                {3, 7, 8} // Fixed 3 8 7 -> 3 7 8 to uphold strict row-sorting constraint
+                {3, 7, 8} // Fixed 3 8 7 -> 3 7 8 to uphold strict row-sorting.md constraint
         };
         runTestCase(1, matrix1, 5);
 

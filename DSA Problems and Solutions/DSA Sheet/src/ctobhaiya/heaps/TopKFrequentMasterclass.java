@@ -106,7 +106,7 @@ public class TopKFrequentMasterclass {
      * ========================================================================
      * Detailed Intuition:
      * Sorting the entire list of unique elements is overkill if we only need
-     * the top K. We can optimize the sorting phase by maintaining a Min-Heap
+     * the top K. We can optimize the sorting.md phase by maintaining a Min-Heap
      * of size K. We iterate through the frequency map, adding elements to the
      * heap. If the heap size exceeds K, we remove the element with the *lowest* * frequency (the root of the Min-Heap). By the end, the heap will contain
      * exactly the K most frequent elements.

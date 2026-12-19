@@ -37,7 +37,7 @@ import java.util.*;
  * Graph traversal algorithms are fundamental and are used in:
  * - Connected components
  * - Cycle detection
- * - Topological sorting
+ * - Topological sorting.md
  * - Shortest path algorithms
  * - Tree & graph-based interview problems
  *

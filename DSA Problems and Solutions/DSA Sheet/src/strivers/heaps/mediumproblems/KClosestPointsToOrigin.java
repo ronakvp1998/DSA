@@ -42,7 +42,7 @@ public class KClosestPointsToOrigin {
      * Phase 3: Alternative Approach - Max Heap (Priority Queue)
      * ==============================================================================================
      * Detailed Intuition:
-     * If we want to avoid sorting the entire array, we can use a Max Heap of size K.
+     * If we want to avoid sorting.md the entire array, we can use a Max Heap of size K.
      * We iterate through the points, adding them to the heap. If the heap exceeds size K,
      * we remove the point with the maximum distance (the root). By the end of the iteration,
      * the Max Heap will strictly contain the K closest points.
@@ -150,7 +150,7 @@ public class KClosestPointsToOrigin {
      * K elements. Using Java 8 Streams makes this visually concise, though computationally heavier.
      * * Complexity Analysis:
      * - Time: O(N log N) due to the full array sort.
-     * - Space: O(log N) to O(N) depending on the internal sorting algorithm (TimSort in Java).
+     * - Space: O(log N) to O(N) depending on the internal sorting.md algorithm (TimSort in Java).
      */
     public static int[][] kClosestBruteForce(int[][] points, int k) {
         return Arrays.stream(points)

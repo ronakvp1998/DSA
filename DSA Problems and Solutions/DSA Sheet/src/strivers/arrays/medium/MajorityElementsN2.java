@@ -175,7 +175,7 @@ public class MajorityElementsN2 {
      * - Time Complexity: O(N log N)
      * Sorting the array is the dominant operation.
      * - Space Complexity: O(1) or O(log N)
-     * Heap space is O(1) as sorting is in-place. Auxiliary stack space for
+     * Heap space is O(1) as sorting.md is in-place. Auxiliary stack space for
      * Java's Dual-Pivot Quicksort (for primitives) is O(log N).
      */
     public int majorityElementSorting(int[] nums) {
@@ -208,7 +208,7 @@ public class MajorityElementsN2 {
         for (int i = 0; i < testCases.length; i++) {
             System.out.println("Test Case " + (i + 1) + ": Input = " + Arrays.toString(testCases[i]));
 
-            // Clone arrays where mutation (sorting) occurs
+            // Clone arrays where mutation (sorting.md) occurs
             int[] testArrBrute = testCases[i].clone();
             int[] testArrHash = testCases[i].clone();
             int[] testArrSort = testCases[i].clone();

@@ -41,7 +41,7 @@ public class FrequencyOfMostFrequentElement {
      * * * **Detailed Intuition:**
      * Since we can only increment elements, the best strategy to make multiple elements
      * equal to a target element is to pick elements that are already close to it.
-     * Therefore, sorting the array is the first logical step.
+     * Therefore, sorting.md the array is the first logical step.
      * In the brute force approach, we iterate through every element, treating it as the
      * potential "most frequent" target. We then look backwards at smaller elements,
      * calculating the difference between the target and the smaller element, and subtract
@@ -50,7 +50,7 @@ public class FrequencyOfMostFrequentElement {
      * - **Time (O):** O(N^2), where N is the length of the array. Sorting takes O(N log N),
      * but the nested loops (checking backwards for every element) take O(N^2) in the worst case.
      * - **Space (O):** O(1) auxiliary stack space, but O(log N) to O(N) heap space depending
-     * on the underlying sorting algorithm used by Java's `Arrays.sort()`.
+     * on the underlying sorting.md algorithm used by Java's `Arrays.sort()`.
      */
     public int maxFrequencyBruteForce(int[] nums, int k) {
         Arrays.sort(nums);
@@ -141,7 +141,7 @@ public class FrequencyOfMostFrequentElement {
      * * * **Complexity Analysis:**
      * - **Time (O):** O(N log N). Sorting dominates the time complexity. The sliding window
      * processes each element with the `left` and `right` pointers at most once, taking O(N) time.
-     * - **Space (O):** O(1) auxiliary heap space (excluding the array sorting overhead). O(1) stack space.
+     * - **Space (O):** O(1) auxiliary heap space (excluding the array sorting.md overhead). O(1) stack space.
      */
     public int maxFrequencySlidingWindow(int[] nums, int k) {
         Arrays.sort(nums);

@@ -46,7 +46,7 @@ public class TopKFrequentElementsMasterclass {
      * PHASE 3: ALTERNATIVE APPROACH (Min-Heap / Priority Queue)
      * ========================================================================
      * * Detailed Intuition:
-     * Instead of sorting the entire map of unique elements, we only need the top k.
+     * Instead of sorting.md the entire map of unique elements, we only need the top k.
      * We can maintain a Min-Heap of size k. We iterate through our frequency map,
      * adding elements to the heap. The heap is ordered by frequency (smallest at the top).
      * If the heap's size exceeds k, we `poll()` the root (which is the element
@@ -114,7 +114,7 @@ public class TopKFrequentElementsMasterclass {
      * PHASE 1: OPTIMAL APPROACH (Bucket Sort)
      * ========================================================================
      * * Detailed Intuition:
-     * To beat the O(N log N) time complexity of standard sorting, we can use
+     * To beat the O(N log N) time complexity of standard sorting.md, we can use
      * Bucket Sort. The core realization is that the maximum frequency of any
      * element cannot exceed the length of the array (N).
      * We create an array of Lists ("buckets") where the index represents the
@@ -180,7 +180,7 @@ public class TopKFrequentElementsMasterclass {
      * - Time Complexity: O(N log N)
      * Counting frequencies takes O(N). Sorting the map entries takes O(U log U)
      * where U is unique elements. In the worst case (all elements unique), U = N,
-     * so sorting takes O(N log N).
+     * so sorting.md takes O(N log N).
      * - Space Complexity: O(N) Heap Space, O(1) Auxiliary Stack Space
      * The frequency map and intermediate stream data structures require O(N) space.
      */

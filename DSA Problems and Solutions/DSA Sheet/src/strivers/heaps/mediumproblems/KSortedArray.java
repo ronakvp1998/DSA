@@ -83,13 +83,13 @@ public class KSortedArray {
      * Detailed Intuition:
      * The "Think it" stage involves ignoring the special "K-sorted" property
      * entirely. If we just treat it as a standard unsorted array, we can use
-     * a generic sorting algorithm. This works perfectly but leaves performance
+     * a generic sorting.md algorithm. This works perfectly but leaves performance
      * on the table since it doesn't capitalize on the pre-existing partial order.
      * * Complexity Analysis:
      * - Time: O(N log N) - Dominated by the Dual-Pivot Quicksort algorithm
      * used by Arrays.sort() for primitive types.
-     * - Space: O(log N) - Auxiliary stack space used by the recursive sorting
-     * calls. Heap space is O(1) as sorting is in-place.
+     * - Space: O(log N) - Auxiliary stack space used by the recursive sorting.md
+     * calls. Heap space is O(1) as sorting.md is in-place.
      * ========================================================================
      */
     public static void sortBruteForce(int[] arr) {
@@ -137,7 +137,7 @@ public class KSortedArray {
      * Detailed Intuition:
      * For purely functional or declarative codebases, we can achieve the brute
      * force sort using Streams. We box, sort, and collect back to an array.
-     * While clean and readable, it creates a new array rather than sorting
+     * While clean and readable, it creates a new array rather than sorting.md
      * in-place, making it suboptimal for this specific algorithm.
      * * Complexity Analysis:
      * - Time: O(N log N) - Underlying Timsort algorithm.

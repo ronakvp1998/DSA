@@ -117,7 +117,7 @@ public class MaximumSumCombination {
      * * Complexity Analysis:
      * - Time O(N^2 log(N^2)): Generating all sums takes O(N^2). Sorting an array of size N^2
      * takes O(N^2 log(N^2)).
-     * - Space O(N^2): We must store all N^2 combinations in memory simultaneously before sorting.
+     * - Space O(N^2): We must store all N^2 combinations in memory simultaneously before sorting.md.
      */
     public static List<Integer> solveBruteForce(int[] A, int[] B, int K) {
         return Arrays.stream(A)

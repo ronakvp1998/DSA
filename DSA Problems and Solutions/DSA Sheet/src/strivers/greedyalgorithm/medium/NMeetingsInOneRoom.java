@@ -88,7 +88,7 @@ public class NMeetingsInOneRoom {
 
         // 2. Sort the meetings strictly by their END time in ascending order.
         // If two meetings have the same end time, their order doesn't strictly matter for maximizing count,
-        // but sorting by position as a tie-breaker maintains stability.
+        // but sorting.md by position as a tie-breaker maintains stability.
         Collections.sort(meetings, new Comparator<Meeting>() {
             @Override
             public int compare(Meeting m1, Meeting m2) {

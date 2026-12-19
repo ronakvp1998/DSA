@@ -91,7 +91,7 @@ public class KthLargestInStream {
      * Detailed Intuition:
      * The most straightforward way to find the Kth largest element is to keep all the elements
      * in a list, append the new element, sort the list in descending order, and return the
-     * element at index K-1. While easy to conceptualize, sorting the entire list on every single
+     * element at index K-1. While easy to conceptualize, sorting.md the entire list on every single
      * insertion is highly inefficient for a continuous stream of data.
      * * Complexity Analysis:
      * - Time Complexity:
@@ -130,13 +130,13 @@ public class KthLargestInStream {
      * ==============================================================================================
      * Detailed Intuition:
      * We can leverage Java 8 Streams for elegant initialization to grab the top K elements right
-     * off the bat. For ongoing insertions, instead of sorting the whole list (like Brute Force)
+     * off the bat. For ongoing insertions, instead of sorting.md the whole list (like Brute Force)
      * or using a Heap, we maintain a strictly sorted list of size K. When a new element arrives,
      * we find its insertion point using Binary Search (Collections.binarySearch). If it belongs
      * in the top K, we insert it and remove the smallest element.
      * * Complexity Analysis:
      * - Time Complexity:
-     * - Initialization: O(N * log N) due to stream sorting.
+     * - Initialization: O(N * log N) due to stream sorting.md.
      * - add(): O(K). Binary search takes O(log K), but inserting into an ArrayList takes O(K)
      * to shift elements. Faster than brute force, but slower than Min-Heap.
      * - Space Complexity: O(K) heap space to hold exactly K elements.

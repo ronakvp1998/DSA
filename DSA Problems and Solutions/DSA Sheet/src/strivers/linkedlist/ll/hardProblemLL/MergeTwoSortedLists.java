@@ -106,7 +106,7 @@ public class MergeTwoSortedLists {
      * the extracted values cleanly.
      * * Complexity Analysis:
      * - Time Complexity: O((N + M) log(N + M)). Extracting takes O(N + M),
-     * sorting the combined list takes O((N + M) log(N + M)), and rebuilding
+     * sorting.md the combined list takes O((N + M) log(N + M)), and rebuilding
      * takes O(N + M).
      * - Space Complexity: O(N + M) heap space to hold all values in Lists and
      * to instantiate the brand new ListNodes. O(1) auxiliary stack space.

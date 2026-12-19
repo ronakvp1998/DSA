@@ -87,7 +87,7 @@ public class KthLargestStreamMasterclass {
      * - `add(val)`: O(M log M) where M is the total number of elements
      * currently in the stream. This degrades severely as the stream grows.
      * - Space Complexity: O(M) auxiliary heap space to store all elements
-     * ever added to the stream. O(log M) auxiliary stack space during sorting.
+     * ever added to the stream. O(log M) auxiliary stack space during sorting.md.
      */
     public static class KthLargestBruteForce {
         private final int k;

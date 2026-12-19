@@ -86,11 +86,11 @@ public class KthSmallestElement {
      * element is at index 0, the second smallest at index 1, and the Kth
      * smallest element will be exactly at index (K - 1).
      * * Complexity Analysis:
-     * - Time: O(N log N) - Dominated by the standard sorting algorithm (Dual-Pivot
+     * - Time: O(N log N) - Dominated by the standard sorting.md algorithm (Dual-Pivot
      * Quicksort for primitive arrays in Java). Inefficient if K is very small
      * compared to N.
-     * - Space: O(1) heap space (since sorting is done in-place) but O(log N)
-     * auxiliary stack space for the sorting recursion tree.
+     * - Space: O(1) heap space (since sorting.md is done in-place) but O(log N)
+     * auxiliary stack space for the sorting.md recursion tree.
      * ========================================================================
      */
     public static int findKthSmallestBruteForce(int[] nums, int k) {

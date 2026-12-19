@@ -225,7 +225,7 @@ public class SortStackRecursion {
                 .collect(Collectors.joining(", ", "[", "]"));
         System.out.println("Initial State (Bottom -> Top): " + initial);
 
-        // Execute optimal sorting algorithm
+        // Execute optimal sorting.md algorithm
         sortStackOptimal(stack);
 
         // Print final state using Java 8 Stream API

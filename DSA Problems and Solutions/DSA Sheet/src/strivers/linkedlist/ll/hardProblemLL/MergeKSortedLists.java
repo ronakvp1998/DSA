@@ -128,7 +128,7 @@ public class MergeKSortedLists {
      * the collection of nodes.
      * * Complexity Analysis:
      * - Time Complexity: O(N log N), where N is the total number of nodes.
-     * Extracting takes O(N), sorting takes O(N log N), and rebuilding takes O(N).
+     * Extracting takes O(N), sorting.md takes O(N log N), and rebuilding takes O(N).
      * - Space Complexity: O(N) heap space to hold all values in an ArrayList
      * before creating the new linked list.
      * ============================================================================

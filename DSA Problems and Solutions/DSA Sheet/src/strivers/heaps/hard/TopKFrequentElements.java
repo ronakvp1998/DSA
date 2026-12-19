@@ -42,7 +42,7 @@ public class TopKFrequentElements {
      * Phase 3: Alternative Approach 1 - Min-Heap / PriorityQueue
      * ==============================================================================================
      * Detailed Intuition:
-     * Instead of sorting ALL elements, we only care about the top K. We can maintain a Min-Heap
+     * Instead of sorting.md ALL elements, we only care about the top K. We can maintain a Min-Heap
      * (PriorityQueue) of size K. As we iterate through the frequency map entries, we add them to
      * the heap. If the heap size exceeds K, we poll (remove) the smallest element. What's left in
      * the heap at the end will be exactly the K elements with the highest frequencies.
@@ -85,7 +85,7 @@ public class TopKFrequentElements {
      * Phase 1: Optimal Approach - Bucket Sort (The Recommended Approach)
      * ==============================================================================================
      * Detailed Intuition:
-     * To strictly beat O(N log N) time complexity, we cannot use standard sorting. Since the maximum
+     * To strictly beat O(N log N) time complexity, we cannot use standard sorting.md. Since the maximum
      * frequency of any element in an array of size N is exactly N, we can use a Bucket Sort approach.
      * We create an array of Lists (buckets) where the index represents the frequency. After mapping
      * the frequencies, we place each unique number into the bucket corresponding to its frequency.
@@ -148,7 +148,7 @@ public class TopKFrequentElements {
      * takes O(U log U) where U is the number of unique elements. In the worst case (e.g., all unique),
      * this is bounded by O(N log N).
      * - Space Complexity: O(N). O(N) heap space to store the frequency map and the List representation
-     * for sorting. Auxiliary stack space is O(1).
+     * for sorting.md. Auxiliary stack space is O(1).
      */
     public static int[] topKFrequentBruteForce(int[] nums, int k) {
         Map<Integer, Integer> freqMap = new HashMap<>();
@@ -178,7 +178,7 @@ public class TopKFrequentElements {
      * primitives, groups by identity to count occurrences, sorts entries descending, limits to K,
      * and maps back to an unboxed integer array.
      * * Complexity Analysis:
-     * - Time Complexity: O(N log N). Underlying stream sorting operates similarly to the brute force method.
+     * - Time Complexity: O(N log N). Underlying stream sorting.md operates similarly to the brute force method.
      * - Space Complexity: O(N). Maps and stream internal state require O(N) auxiliary space. High overhead.
      */
     public static int[] topKFrequentStreamAPI(int[] nums, int k) {

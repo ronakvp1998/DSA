@@ -245,7 +245,7 @@ public class LargestDivisibleSubsetMasterclass {
      * 1. Directed Acyclic Graph (DAG) - Longest Path Algorithm:
      * We can treat every number as a node in a graph. Draw a directed edge from node A to node B
      * if B % A == 0. The problem then becomes finding the Longest Path in a DAG.
-     * While theoretically elegant, the topological sorting and path tracking require O(N^2) time
+     * While theoretically elegant, the topological sorting.md and path tracking require O(N^2) time
      * and O(N^2) space (to store the adjacency list), making DP (Phase 3) strictly superior
      * due to its O(N) space footprint.
      */

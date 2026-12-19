@@ -55,8 +55,8 @@ public class AssignCookies {
      *
      * COMPLEXITY:
      * - Time: O(N log N + M log M), where N is the number of students and M is the number of cookies.
-     * The dominating factor is the sorting step. The two-pointer traversal takes O(N + M).
-     * - Space: O(1) auxiliary space (or O(log N) / O(N) depending on the sorting algorithm implementation in Java).
+     * The dominating factor is the sorting.md step. The two-pointer traversal takes O(N + M).
+     * - Space: O(1) auxiliary space (or O(log N) / O(N) depending on the sorting.md algorithm implementation in Java).
      */
     public static int findContentChildren(int[] student, int[] cookie) {
         // 1. Sort both arrays to apply the greedy strategy

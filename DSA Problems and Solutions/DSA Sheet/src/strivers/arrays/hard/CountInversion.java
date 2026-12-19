@@ -59,7 +59,7 @@ public class CountInversion {
      * greater than `arr[j]`.
      * 6. Add `(mid - i + 1)` to the inversion count, place `arr[j]` in temp, and j++.
      * * * Detailed Intuition:
-     * A sorted array has 0 inversions. The act of sorting an array requires us to
+     * A sorted array has 0 inversions. The act of sorting.md an array requires us to
      * fix all out-of-order pairs. By piggybacking on Merge Sort, we systematically
      * count how many elements "jump over" other elements to achieve sorted order.
      * The linear time merge step allows us to count massive blocks of inversions
@@ -182,7 +182,7 @@ public class CountInversion {
      * stored are smaller than me?", we are directly calculating the inversions
      * for the current element.
      * * * Complexity Analysis:
-     * - Time (O): O(N log N). Coordinate compression involves sorting O(N log N).
+     * - Time (O): O(N log N). Coordinate compression involves sorting.md O(N log N).
      * Querying and updating the BIT takes O(log N) per element, so O(N log N) total.
      * - Space (O): O(N) heap space for the BIT array and auxiliary structures used
      * for coordinate compression. O(1) stack space.

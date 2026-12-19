@@ -102,7 +102,7 @@ public class BSTFromPreOrder {
             return null;
         }
 
-        // Create inorder traversal by sorting preorder
+        // Create inorder traversal by sorting.md preorder
         int[] inorder = preorder.clone();
         Arrays.sort(inorder);
 

@@ -55,7 +55,7 @@ import java.util.*;
  * We use:
  *
  *  → BFS traversal to correctly process nodes level by level (y-coordinate)
- *  → TreeMap<X, TreeMap<Y, Min-Heap>> to maintain sorting order:
+ *  → TreeMap<X, TreeMap<Y, Min-Heap>> to maintain sorting.md order:
  *
  *        X-axis = vertical index (column)
  *        Y-axis = level depth

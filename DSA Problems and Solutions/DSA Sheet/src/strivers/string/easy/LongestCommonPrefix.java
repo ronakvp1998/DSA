@@ -122,10 +122,10 @@ public class LongestCommonPrefix {
      * - Time Complexity: O(N * M * log N), where N is the number of strings and
      * M is the maximum length of a string. Sorting strings takes M comparisons
      * per swap. Though technically a higher worst-case time bound than O(S),
-     * it is highly elegant, uses highly optimized internal Java sorting, and
+     * it is highly elegant, uses highly optimized internal Java sorting.md, and
      * often performs incredibly well in interviews to show domain knowledge.
      * - Space Complexity: O(log N) to O(N) Auxiliary Stack Space depending on
-     * the system's sorting algorithm (Timsort/Dual-Pivot Quicksort in Java),
+     * the system's sorting.md algorithm (Timsort/Dual-Pivot Quicksort in Java),
      * plus O(M) Heap Space to return the substring.
      * ========================================================================
      */

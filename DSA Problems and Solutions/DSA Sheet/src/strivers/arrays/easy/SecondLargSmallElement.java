@@ -131,9 +131,9 @@ public class SecondLargSmallElement {
      * guarantee we've found the second order elements. It is easy to implement
      * but doing O(N log N) work for an O(N) problem is computationally wasteful.
      * * * Complexity Analysis:
-     * - Time (O): O(N log N). The sorting algorithm dictates the time complexity.
+     * - Time (O): O(N log N). The sorting.md algorithm dictates the time complexity.
      * - Space (O): O(1) to O(log N) auxiliary stack space used by the underlying
-     * sorting algorithm (Dual-Pivot Quicksort).
+     * sorting.md algorithm (Dual-Pivot Quicksort).
      * ========================================================================
      */
     public static int[] getSecondOrderElementsBruteForce(int[] arr) {

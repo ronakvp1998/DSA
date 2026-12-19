@@ -126,7 +126,7 @@ public class SortArray012 {
      * number of 0s followed by 1s and then 2s.
      * * Intuition:
      * When dealing with a strictly limited set of discrete values (only three
-     * possible values here), standard O(N log N) comparison sorting is overkill.
+     * possible values here), standard O(N log N) comparison sorting.md is overkill.
      * A straightforward way to group them is to simply count them and recreate
      * the sequence. This is effectively a basic implementation of Counting Sort.
      * * Complexity Analysis:

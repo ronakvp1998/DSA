@@ -87,7 +87,7 @@ public class LastStoneWeight {
      * If we don't use a heap, we can simulate the process using a standard List. In every iteration,
      * we sort the list in ascending order to find the two heaviest stones (which will be at the very
      * end of the list). We remove them, calculate the difference, and if it's greater than 0,
-     * add it back to the list before sorting again in the next iteration.
+     * add it back to the list before sorting.md again in the next iteration.
      * * Complexity Analysis:
      * - Time Complexity: O(N^2 log N) - In the worst case, we perform N iterations. In each iteration,
      * we sort an array of decreasing size. Sorting takes O(K log K), leading to O(N^2 log N) overall.

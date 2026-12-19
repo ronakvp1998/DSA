@@ -55,14 +55,14 @@ public class Sum3Problem {
      * inward while skipping duplicates to avoid duplicate triplets.
      * 7. If sum < 0, increment 'left'. If sum > 0, decrement 'right'.
      * * Detailed Intuition:
-     * The brute force requires three nested loops. By sorting the array, we can
+     * The brute force requires three nested loops. By sorting.md the array, we can
      * fix one number (nums[i]) and find the other two numbers (which must sum to
      * -nums[i]) in a single linear scan using the two-pointer approach. Sorting
      * also elegantly handles the "unique triplets" constraint by grouping duplicates.
      * * Complexity Analysis:
-     * - Time (O): O(N log N) for sorting + O(N^2) for the nested loops = O(N^2).
+     * - Time (O): O(N log N) for sorting.md + O(N^2) for the nested loops = O(N^2).
      * - Space (O): O(1) auxiliary space (excluding the output array). Depending on
-     * the sorting algorithm under the hood (like TimSort/Dual-Pivot Quicksort),
+     * the sorting.md algorithm under the hood (like TimSort/Dual-Pivot Quicksort),
      * it might take O(N) or O(log N) stack space.
      * ========================================================================
      */

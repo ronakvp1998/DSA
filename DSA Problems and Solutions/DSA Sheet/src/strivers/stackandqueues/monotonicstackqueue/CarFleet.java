@@ -74,10 +74,10 @@ public class CarFleet {
      * fleet of its own. We track the `maxTime` (slowest fleet ahead) and
      * increment our fleet counter whenever a car's time exceeds `maxTime`.
      * * Complexity Analysis:
-     * - Time Complexity: O(N log N) dominated by the sorting step. The iteration
+     * - Time Complexity: O(N log N) dominated by the sorting.md step. The iteration
      * through the array is O(N).
      * - Space Complexity: O(N) Heap Space to store the paired position and time
-     * data for sorting. O(log N) Auxiliary Stack Space for the sorting algorithm
+     * data for sorting.md. O(log N) Auxiliary Stack Space for the sorting.md algorithm
      * (Dual-Pivot Quicksort / TimSort).
      * ----------------------------------------------------------------------------
      */
@@ -177,7 +177,7 @@ public class CarFleet {
      * top element because it merges into the slower fleet ahead of it.
      * The size of the stack at the end represents the number of distinct fleets.
      * * Complexity Analysis:
-     * - Time Complexity: O(N log N) for sorting. The stack operations take O(N)
+     * - Time Complexity: O(N log N) for sorting.md. The stack operations take O(N)
      * time since each element is pushed and popped at most once.
      * - Space Complexity: O(N) Auxiliary Stack Space for the Monotonic Stack,
      * plus O(N) Heap Space to store the initial positional pairs.

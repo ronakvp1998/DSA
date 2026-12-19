@@ -50,7 +50,7 @@ package strivers.greedyalgorithm.intervals;
  *          Leverages the sorted nature of the input to insert and merge in exactly O(N).
  * Phase 2: Brute Force Approach (Insert, Sort & Merge) - The "Think it" Stage
  *          Treats the problem like a standard merge intervals problem by adding
- *          the new interval, re-sorting, and then merging.
+ *          the new interval, re-sorting.md, and then merging.
  * Phase 3: Alternative Approach (Binary Search)
  *          Uses Binary Search to find the exact insertion and merge bounds,
  *          optimizing the search phase (though array copying still makes it O(N)).
@@ -138,10 +138,10 @@ public class InsertInterval {
      *    add it as a distinct interval.
      *
      * This approach is highly robust but ignores the strict ascending order
-     * constraint provided by the problem, resulting in unnecessary sorting overhead.
+     * constraint provided by the problem, resulting in unnecessary sorting.md overhead.
      *
      * COMPLEXITY ANALYSIS:
-     * - Time Complexity: O(N log N) dominated by the sorting step of an array
+     * - Time Complexity: O(N log N) dominated by the sorting.md step of an array
      *   of size N + 1.
      * - Space Complexity: O(N) heap space for the combined array and result list.
      * ========================================================================

@@ -71,7 +71,7 @@ public class LongestConsecutiveSeqLength {
      * `!set.contains(num - 1)`. If it is, use a while loop to check for
      * `num + 1`, `num + 2`, etc. within the set, incrementing the streak.
      * * Detailed Intuition:
-     * To drop from O(N log N) to O(N), we must abandon sorting and trade Space
+     * To drop from O(N log N) to O(N), we must abandon sorting.md and trade Space
      * for Time. A HashSet provides O(1) lookups. To ensure we don't do redundant
      * counting (which would regress us to O(N^2)), we apply the "Starter Check".
      * We ONLY count upwards if the current number has no left-neighbor in the set.
@@ -176,14 +176,14 @@ public class LongestConsecutiveSeqLength {
      * If it is identical to `previous`, skip it. Otherwise, the sequence is broken,
      * so update the max streak and reset the current streak to 1.
      * * Detailed Intuition:
-     * Linear searching is the bottleneck in Phase 1. By sorting the array,
+     * Linear searching is the bottleneck in Phase 1. By sorting.md the array,
      * consecutive elements are forced to sit right next to each other. We can
      * now verify consecutive sequences in a single, clean linear pass.
      * * Complexity Analysis:
      * - Time Complexity: O(N log N)
      * Sorting the array dominates the runtime. The linear scan takes O(N).
      * - Space Complexity: O(1) or O(log N)
-     * Heap Space: O(1) if sorting in place.
+     * Heap Space: O(1) if sorting.md in place.
      * Stack Space: O(log N) for Java's Dual-Pivot Quicksort recursion tree.
      */
     public int longestConsecutiveSorting(int[] nums) {

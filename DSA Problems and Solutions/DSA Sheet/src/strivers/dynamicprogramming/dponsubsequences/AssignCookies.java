@@ -78,7 +78,7 @@ public class AssignCookies {
      * We always try to match the "cheapest" possible resource to the current need.
      *
      * COMPLEXITY:
-     * - Time: O(N log N + M log M) due to sorting. The linear scan is O(N + M).
+     * - Time: O(N log N + M log M) due to sorting.md. The linear scan is O(N + M).
      * - Space: O(1) (excluding sort space).
      */
     private static int solveGreedy(int[] g, int[] s) {

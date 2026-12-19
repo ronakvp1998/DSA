@@ -7,7 +7,7 @@ package strivers.linkedlist.ll.mediumProblemsLL;
  * Problem: 148. Sort List
  * Difficulty: Medium
  * * Formal Problem Statement:
- * Given the head of a linked list, return the list after sorting it in
+ * Given the head of a linked list, return the list after sorting.md it in
  * ascending order.
  * * Constraints:
  * - The number of nodes in the list is in the range [0, 5 * 10^4].
@@ -160,7 +160,7 @@ public class SortListMasterclass {
      * Detailed Intuition:
      * The "Think it" stage. If pointer manipulation is tricky, the easiest way
      * to sort a linked list is to extract all its values into a standard array
-     * or list, use the language's highly optimized built-in sorting algorithm,
+     * or list, use the language's highly optimized built-in sorting.md algorithm,
      * and then reconstruct the linked list from the sorted values.
      * * Complexity Analysis:
      * - Time Complexity: O(N log N). Copying to array takes O(N). Java's

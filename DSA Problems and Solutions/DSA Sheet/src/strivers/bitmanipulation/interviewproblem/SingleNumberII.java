@@ -77,7 +77,7 @@ public class SingleNumberII {
      * each other. We can then iterate through the array in steps of 3. If the
      * current element doesn't match the next element, we've found our single number.
      * * ⏱️ Complexity Analysis:
-     * - Time Complexity: O(N log N) due to the sorting algorithm.
+     * - Time Complexity: O(N log N) due to the sorting.md algorithm.
      * - Space Complexity: O(1) auxiliary space (ignoring the underlying sort space),
      * but fails the O(N) time constraint.
      * ========================================================================

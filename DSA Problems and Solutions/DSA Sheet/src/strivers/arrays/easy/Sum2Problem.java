@@ -135,7 +135,7 @@ public class Sum2Problem {
      * If sum > target, move the right pointer left. If sum < target, move left
      * pointer right.
      * * Intuition:
-     * Since the problem asks for the *original indices*, sorting the array destroys
+     * Since the problem asks for the *original indices*, sorting.md the array destroys
      * that information. To use this approach, we must first bind the original
      * indices to the values (using a 2D array or custom object) and then sort.
      * This is generally worse than the HashMap approach for this specific problem
@@ -146,7 +146,7 @@ public class Sum2Problem {
      * takes O(n) time. Total = O(n log n).
      * - Space Complexity: O(n)
      * Heap space is O(n) to store the pairs of {value, original_index}.
-     * Auxiliary stack space for sorting (Dual-Pivot Quicksort / TimSort) is O(log n).
+     * Auxiliary stack space for sorting.md (Dual-Pivot Quicksort / TimSort) is O(log n).
      */
     public int[] twoSumTwoPointers(int[] nums, int target) {
         // Create an array to hold the value and its original index

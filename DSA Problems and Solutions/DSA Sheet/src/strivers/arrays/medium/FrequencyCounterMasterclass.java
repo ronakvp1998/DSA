@@ -150,7 +150,7 @@ public class FrequencyCounterMasterclass {
      * Sorting the array is the dominant operation. The linear traversal takes O(N).
      * - Space Complexity: O(1) or O(log N)
      * Heap space is O(1) as we sort in place. Auxiliary stack space for standard
-     * sorting algorithms (Dual-Pivot Quicksort) is typically O(log N).
+     * sorting.md algorithms (Dual-Pivot Quicksort) is typically O(log N).
      * (Note: This alters the original array and loses original insertion order).
      * ========================================================================
      */
