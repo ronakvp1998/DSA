@@ -195,7 +195,7 @@ public class GroupAnagramsMasterclass {
         );
     }
 
-    public List<List<String>> groupAnagrams2(String[] strs) {
+    public List<List<String>> groupAnagrams22(String[] strs) {
         if (strs == null || strs.length == 0) return new ArrayList<>();
 
         Map<String,List<String>> res = Arrays.stream(strs)
