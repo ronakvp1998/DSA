@@ -144,30 +144,23 @@ public class DetectCycleUnDirectedBFS {
 
         // Mark source as visited
         vis[src] = true;
-
         // BFS queue storing (node, parentNode)
         Queue<Pair> queue = new LinkedList<>();
-
         // Start BFS with parent = -1 (because source has no parent)
         queue.add(new Pair(src, -1));
-
         // Standard BFS loop
         while (!queue.isEmpty()) {
-
             // Fetch front node & remove from queue
             int node = queue.peek().node;
             int parent = queue.peek().parentNode;
             queue.remove();
-
             // Traverse all adjacent nodes
             for (Integer adjNode : adj.get(node)) {
-
                 // If adjacent node is NOT visited → push in BFS
-                if (vis[adjNode] == false) {
+                if (!vis[adjNode]) {
                     vis[adjNode] = true;
                     queue.add(new Pair(adjNode, node));
                 }
-
                 /**
                  * If adjacent node is already visited
                  * AND it is NOT the parent
@@ -180,7 +173,6 @@ public class DetectCycleUnDirectedBFS {
                 }
             }
         }
-
         // BFS completed without finding cycle
         return false;
     }

@@ -70,6 +70,7 @@ public class LongestSubstringWithoutRepeatingChar {
      *   Auxiliary stack space is O(1) since it's an iterative approach.
      * ======================================================================================
      */
+    // tracking the last seen char
     public int lengthOfLongestSubstringOptimal(String s) {
         if (s == null || s.isEmpty()) return 0;
         int[] charIndexMap = new int[128]; // Direct address table for ASCII
@@ -93,6 +94,28 @@ public class LongestSubstringWithoutRepeatingChar {
         return maxLength;
     }
 
+    // tracking the freq
+    public int lengthOfLongestSubstring2(String s) {
+        int[] freq = new int[128];
+        int left = 0, right = 0, n = s.length();
+        int maxLen = 0;
+
+        while (right < n) {
+            freq[s.charAt(right)]++;
+
+            while (freq[s.charAt(right)] > 1) {
+                freq[s.charAt(left)]--;
+                left++;
+            }
+
+            maxLen = Math.max(maxLen, right - left + 1);
+            right++;
+        }
+
+        return maxLen;
+    }
+
+    // tracking the freq
     public int lengthOfLongestSubstringMap(String s) {
         int n = s.length();
         Map<Character,Integer> map = new HashMap<>();

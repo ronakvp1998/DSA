@@ -1,39 +1,29 @@
 package practice;
 
-import java.util.HashMap;
-import java.util.Map;
 
 public class Test {
 
-    public int countSubstr(String s, int k) {
-        return (int) (distChar(s,k) - distChar(s,k-1));
+    public boolean validPalindrome(String s) {
+        int left=0,right=s.length()-1;
+        while (left < right){
+            if(s.charAt(left) != s.charAt(right)){
+                return isStrictPalindrome(s,left+1,right) || isStrictPalindrome(s,left,right-1);
+            }
+            left++;
+            right--;
+        }
+        return true;
     }
 
-    // dist char <= k
-    public long distChar(String s,int k){
-        int freq[] = new int[26];
-        int l=0,r=0;
-        int distinct = 0;
-        long count = 0L;
-        int n = s.length();
-        while (r < n){
-            int rightIdx = s.charAt(r) - 'a';
-            if(freq[rightIdx] == 0){
-                distinct++;
+    private boolean isStrictPalindrome(String s, int left, int right) {
+        while (left < right){
+            if(s.charAt(left) != s.charAt(right)){
+                return false;
             }
-            freq[rightIdx]++;
-            while (distinct > k){
-                int leftIdx = s.charAt(l) - 'a';
-                freq[leftIdx]--;
-                if(freq[leftIdx] == 0){
-                    distinct--;
-                }
-                l++;
-            }
-            count += (r-l+1);
-            r++;
+            left++;
+            right--;
         }
-        return count;
+        return true;
     }
 
 }

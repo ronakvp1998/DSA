@@ -84,23 +84,19 @@ public class SubarrayProductLessThanK {
         if (k <= 1) {
             return 0;
         }
-
         int count = 0;
         long product = 1; // Use long to prevent intermediate overflow (max product < k * 1000 <= 10^9, safe in int, but long is defensive)
-        int left = 0;
-
-        for (int right = 0; right < nums.length; right++) {
+        int left = 0, right = 0,n = nums.length;
+        while (right < n) {
             product *= nums[right];
-
             while (product >= k) {
                 product /= nums[left];
                 left++;
             }
-
             // All subarrays ending at 'right' with start index in [left, right] are valid
             count += (right - left + 1);
+            right++;
         }
-
         return count;
     }
 
