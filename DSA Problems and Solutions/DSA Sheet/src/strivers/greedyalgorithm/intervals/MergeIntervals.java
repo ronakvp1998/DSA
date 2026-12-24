@@ -98,9 +98,33 @@ public class MergeIntervals {
                 merged.add(curr);
             }
         }
-
         return merged.toArray(new int[0][]);
+
     }
+            /* 1. .toArray(int[][]::new) (Stream API)
+Called on a Stream<int[]>.
+What it expects: A generator function (IntFunction<A[]>) that takes an int (the number of elements)
+and creates a new array of that size.
+What int[][]::new means:
+It is an array constructor reference—shorthand for the lambda size -> new int[size][].
+How it works: Once the stream finishes sorting,
+it knows how many elements it has, calls new int[size][] using your reference,
+and fills it with the sorted int[] pairs.
+
+// Method reference (what you wrote)
+.toArray(int[][]::new)
+// Exact equivalent lambda
+.toArray(size -> new int[size][])  */
+
+            /* 2. merged.toArray(new int[0][]) (List / Collection API)
+Called on a List<int[]>.
+What it expects: An existing array instance (T[]), not a function.
+Because the Collection API dates back to Java 1.2
+(long before lambdas existed), p
+assing a dummy array was the only way to tell Java what runtime type (int[][]) to return instead of Object[].
+Why 0? When the passed array is too small (0 < merged.size()),
+toArray ignores it as storage, reads its type (int[][]),
+allocates a fresh int[merged.size()][] of the exact right size, and copies the elements in. */
 
     /*
      * ========================================================================
