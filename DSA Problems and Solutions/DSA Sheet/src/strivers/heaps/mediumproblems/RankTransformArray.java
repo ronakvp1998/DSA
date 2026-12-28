@@ -5,6 +5,7 @@ import java.util.stream.IntStream;
 
 /**
  * ==================================================================================================
+ * 1331. Rank Transform of an Array
  * PROBLEM STATEMENT: Replace Elements by its Rank in the Array
  * * Given an array of N integers, replace each element with its rank.
  * The rank represents the position of an element when the array is sorted in ascending order.
@@ -27,7 +28,7 @@ import java.util.stream.IntStream;
  * Recursion Trees and Tabulation states are omitted in favor of the Non-DP roadmap).
  * ==================================================================================================
  */
-public class ReplaceElementsByRank {
+public class RankTransformArray {
 
     /**
      * ==============================================================================================
