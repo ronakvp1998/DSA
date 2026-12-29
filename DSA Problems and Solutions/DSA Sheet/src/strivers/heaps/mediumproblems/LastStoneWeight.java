@@ -3,7 +3,7 @@ package strivers.heaps.mediumproblems;
 import java.util.*;
 import java.util.stream.Collectors;
 
-/**
+/** 1046. Last Stone Weight
  * ==================================================================================================
  * PROBLEM STATEMENT: 1046. Last Stone Weight
  * * You are given an array of integers stones where stones[i] is the weight of the ith stone.

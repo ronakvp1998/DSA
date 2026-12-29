@@ -1,4 +1,4 @@
-package strivers.binarytrees.easy;
+package strivers.binarytrees.easy.recursive;
 
 import strivers.binarytrees.TreeNode;
 
