@@ -3,7 +3,8 @@ package strivers.binarytrees.medium;
 import strivers.binarytrees.TreeNode;
 import java.util.*;
 
-/**
+/** 103. Binary Tree Zigzag Level Order Traversal
+ * https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/description/
  * =============================================================================================
  * 🔥 PROBLEM: Zig-Zag / Spiral Level Order Traversal of a Binary Tree
  * =============================================================================================
@@ -41,22 +42,6 @@ import java.util.*;
  */
 
 public class ZigZagLevel {
-
-    public static void main(String[] args) {
-
-        // Creating a sample binary tree for testing
-        TreeNode root = new TreeNode(1);
-        root.left = new TreeNode(2);
-        root.right = new TreeNode(3);
-        root.left.left = new TreeNode(4);
-        root.left.right = new TreeNode(5);
-        root.right.left = new TreeNode(6);
-        root.right.right = new TreeNode(7);
-
-        // Running the BEST approach
-        List<List<Integer>> result = zigZagLevelOrder(root);
-        System.out.println(result);
-    }
 
     // ==========================================================================================================
     // ✅ APPROACH 1 (BEST)
@@ -284,6 +269,22 @@ public class ZigZagLevel {
         }
 
         return ans;
+    }
+
+    public static void main(String[] args) {
+
+        // Creating a sample binary tree for testing
+        TreeNode root = new TreeNode(1);
+        root.left = new TreeNode(2);
+        root.right = new TreeNode(3);
+        root.left.left = new TreeNode(4);
+        root.left.right = new TreeNode(5);
+        root.right.left = new TreeNode(6);
+        root.right.right = new TreeNode(7);
+
+        // Running the BEST approach
+        List<List<Integer>> result = zigZagLevelOrder(root);
+        System.out.println(result);
     }
 
 }

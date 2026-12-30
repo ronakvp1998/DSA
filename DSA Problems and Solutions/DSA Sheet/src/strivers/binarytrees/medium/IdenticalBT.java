@@ -2,46 +2,24 @@ package strivers.binarytrees.medium;
 
 import strivers.binarytrees.TreeNode;
 
+/** 100. Same Tree
+ * https://leetcode.com/problems/same-tree/description/
+ * -----------------------------------------------------------
+ * PROBLEM STATEMENT
+ * -----------------------------------------------------------
+ * Given two binary trees (root1 and root2), determine whether
+ * the two trees are IDENTICAL.
+ *
+ * Two binary trees are said to be identical if:
+ *  1. They have the same structure.
+ *  2. Corresponding nodes contain the same value.
+ *
+ * This is a foundational binary-tree problem commonly asked in
+ * interviews (Amazon, Google, Microsoft) to test recursion and
+ * tree traversal understanding.
+ */
+
 public class IdenticalBT {
-
-    /**
-     * -----------------------------------------------------------
-     * PROBLEM STATEMENT
-     * -----------------------------------------------------------
-     * Given two binary trees (root1 and root2), determine whether
-     * the two trees are IDENTICAL.
-     *
-     * Two binary trees are said to be identical if:
-     *  1. They have the same structure.
-     *  2. Corresponding nodes contain the same value.
-     *
-     * This is a foundational binary-tree problem commonly asked in
-     * interviews (Amazon, Google, Microsoft) to test recursion and
-     * tree traversal understanding.
-     */
-
-    public static void main(String[] args) {
-
-        // ------------------ Creating Tree 1 ------------------
-        TreeNode root1 = new TreeNode(1);
-        root1.left = new TreeNode(2);
-        root1.right = new TreeNode(3);
-        root1.left.left = new TreeNode(4);
-
-        // ------------------ Creating Tree 2 ------------------
-        TreeNode root2 = new TreeNode(1);
-        root2.left = new TreeNode(2);
-        root2.right = new TreeNode(3);
-        root2.left.left = new TreeNode(4);
-
-        // --------- Check if both trees are identical ----------
-        if (isIdentical(root1, root2)) {
-            System.out.println("The binary trees are identical.");
-        } else {
-            System.out.println("The binary trees are not identical.");
-        }
-    }
-
     /**
      * -----------------------------------------------------------
      * FUNCTION: isIdentical(root1, root2)
@@ -93,4 +71,27 @@ public class IdenticalBT {
         return isIdentical(root1.left, root2.left)
                 && isIdentical(root1.right, root2.right);
     }
+
+    public static void main(String[] args) {
+
+        // ------------------ Creating Tree 1 ------------------
+        TreeNode root1 = new TreeNode(1);
+        root1.left = new TreeNode(2);
+        root1.right = new TreeNode(3);
+        root1.left.left = new TreeNode(4);
+
+        // ------------------ Creating Tree 2 ------------------
+        TreeNode root2 = new TreeNode(1);
+        root2.left = new TreeNode(2);
+        root2.right = new TreeNode(3);
+        root2.left.left = new TreeNode(4);
+
+        // --------- Check if both trees are identical ----------
+        if (isIdentical(root1, root2)) {
+            System.out.println("The binary trees are identical.");
+        } else {
+            System.out.println("The binary trees are not identical.");
+        }
+    }
+
 }

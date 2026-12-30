@@ -4,28 +4,11 @@ import strivers.binarytrees.TreeNode;
 
 import java.util.ArrayList;
 import java.util.List;
-
+/*
+144. Binary Tree Preorder Traversal
+https://leetcode.com/problems/binary-tree-preorder-traversal/description/
+ */
 public class PreOrderTraversalRec {
-
-    public static void main(String[] args) {
-        // Creating a sample binary tree
-        /*
-                 1
-               /   \
-              2     3
-             / \
-            4   5
-         */
-        TreeNode root = new TreeNode(1);
-        root.left = new TreeNode(2);
-        root.right = new TreeNode(3);
-        root.left.left = new TreeNode(4);
-        root.left.right = new TreeNode(5);
-
-        List<Integer> ans = new ArrayList<>();
-        System.out.println(preOrderTraversalRec(root, ans));
-    }
-
     /**
      * Preorder Traversal (Recursive)
      * ----------------------------------
@@ -80,5 +63,25 @@ public class PreOrderTraversalRec {
         preOrderTraversalRec(root.right, ans);
 
         return ans;
+    }
+
+
+    public static void main(String[] args) {
+        // Creating a sample binary tree
+        /*
+                 1
+               /   \
+              2     3
+             / \
+            4   5
+         */
+        TreeNode root = new TreeNode(1);
+        root.left = new TreeNode(2);
+        root.right = new TreeNode(3);
+        root.left.left = new TreeNode(4);
+        root.left.right = new TreeNode(5);
+
+        List<Integer> ans = new ArrayList<>();
+        System.out.println(preOrderTraversalRec(root, ans));
     }
 }
