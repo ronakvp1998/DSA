@@ -3,6 +3,8 @@ package strivers.binarytrees.medium;
 import strivers.binarytrees.TreeNode;
 
 /**
+ * 124. Binary Tree Maximum Path Sum
+ * https://leetcode.com/problems/binary-tree-maximum-path-sum/
  * ------------------------------------------------------------
  * 🧩 PROBLEM: Maximum Path Sum in a Binary Tree
  * ------------------------------------------------------------
@@ -37,35 +39,6 @@ import strivers.binarytrees.TreeNode;
  * - Classic dynamic programming on trees problem
  */
 public class MaxSumPath {
-
-    public static void main(String[] args) {
-
-        /*
-         * Constructing the sample tree:
-         *
-         *            1
-         *          /   \
-         *         2     3
-         *        / \
-         *       4   5
-         *            \
-         *             6
-         *              \
-         *               7
-         */
-
-        TreeNode root = new TreeNode(1);
-        root.left = new TreeNode(2);
-        root.right = new TreeNode(3);
-        root.left.left = new TreeNode(4);
-        root.left.right = new TreeNode(5);
-        root.left.right.right = new TreeNode(6);
-        root.left.right.right.right = new TreeNode(7);
-
-        // Compute and print Maximum Path Sum
-        int maxPathSum = maxPathSum(root);
-        System.out.println("Maximum Path Sum: " + maxPathSum);
-    }
 
     // ============================================================
     // ⭐ APPROACH — OPTIMAL O(N) USING MODIFIED HEIGHT CALCULATION
@@ -190,6 +163,37 @@ public class MaxSumPath {
         return root.val + Math.max(findDownwardPathSum(root.left),
                 findDownwardPathSum(root.right));
     }
+
+
+    public static void main(String[] args) {
+
+        /*
+         * Constructing the sample tree:
+         *
+         *            1
+         *          /   \
+         *         2     3
+         *        / \
+         *       4   5
+         *            \
+         *             6
+         *              \
+         *               7
+         */
+
+        TreeNode root = new TreeNode(1);
+        root.left = new TreeNode(2);
+        root.right = new TreeNode(3);
+        root.left.left = new TreeNode(4);
+        root.left.right = new TreeNode(5);
+        root.left.right.right = new TreeNode(6);
+        root.left.right.right.right = new TreeNode(7);
+
+        // Compute and print Maximum Path Sum
+        int maxPathSum = maxPathSum(root);
+        System.out.println("Maximum Path Sum: " + maxPathSum);
+    }
+
 
 
 }

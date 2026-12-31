@@ -2,7 +2,8 @@ package strivers.binarytrees.medium;
 
 import strivers.binarytrees.TreeNode;
 
-/**
+/**543. Diameter of Binary Tree
+ * https://leetcode.com/problems/diameter-of-binary-tree/description/
  * ------------------------------------------------------------
  * 🧩 PROBLEM: Diameter of a Binary Tree
  * ------------------------------------------------------------
@@ -29,39 +30,6 @@ import strivers.binarytrees.TreeNode;
  */
 public class DiameterBT {
 
-    public static void main(String[] args) {
-
-        /*
-         * Constructing a sample Binary Tree
-         * (Note: Your diagram in the original comment missed node 2's placement)
-         *
-         *                  1
-         *                /   \
-         *               2     3
-         *                    /   \
-         *                   4     7
-         *                  /       \
-         *                 5         8
-         *                /           \
-         *               6             9
-         */
-
-        TreeNode root = new TreeNode(1);
-        root.left = new TreeNode(2);
-        root.right = new TreeNode(3);
-        root.right.left = new TreeNode(4);
-        root.right.left.left = new TreeNode(5);
-        root.right.left.left.left = new TreeNode(6);
-        root.right.right = new TreeNode(7);
-        root.right.right.right = new TreeNode(8);
-        root.right.right.right.right = new TreeNode(9);
-
-        int diameter[] = new int[1];   // Stores global diameter (Java doesn't allow returning 2 values)
-
-        findDiameter(root, diameter);  // Compute diameter
-        System.out.println("Diameter of Binary Tree: " + diameter[0]);
-    }
-
 
     // ============================================================
     // ⭐ APPROACH 2 — OPTIMAL O(N) (Recommended)
@@ -75,11 +43,11 @@ public class DiameterBT {
      * - Each node is processed exactly once.
      *
      * @param root The root of the binary tree
-     * @param diameter Array of size 1 used to store global max diameter
      * @return The diameter of the tree (for convenience)
      */
-    private static int findDiameter(TreeNode root, int[] diameter) {
+    private static int findDiameter(TreeNode root) {
         // Height function ALSO updates 'diameter'
+        int diameter[] = new int[1];
         computeHeight(root, diameter);
         return diameter[0];
     }
@@ -215,4 +183,39 @@ public class DiameterBT {
         ✔ Recommended approach for interviews:
             → Single DFS computing height + diameter (used above)
     */
+
+
+    public static void main(String[] args) {
+
+        /*
+         * Constructing a sample Binary Tree
+         * (Note: Your diagram in the original comment missed node 2's placement)
+         *
+         *                  1
+         *                /   \
+         *               2     3
+         *                    /   \
+         *                   4     7
+         *                  /       \
+         *                 5         8
+         *                /           \
+         *               6             9
+         */
+
+        TreeNode root = new TreeNode(1);
+        root.left = new TreeNode(2);
+        root.right = new TreeNode(3);
+        root.right.left = new TreeNode(4);
+        root.right.left.left = new TreeNode(5);
+        root.right.left.left.left = new TreeNode(6);
+        root.right.right = new TreeNode(7);
+        root.right.right.right = new TreeNode(8);
+        root.right.right.right.right = new TreeNode(9);
+
+        int diameter[] = new int[1];   // Stores global diameter (Java doesn't allow returning 2 values)
+
+        findDiameter(root);  // Compute diameter
+        System.out.println("Diameter of Binary Tree: " + diameter[0]);
+    }
+
 }

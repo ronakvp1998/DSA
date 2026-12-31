@@ -1,7 +1,9 @@
 package strivers.slidingwind2pointer.count;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.IntStream;
 
 /**
@@ -98,23 +100,39 @@ public class CountSubstringsWithoutRepeatingCharacter {
     public int numberOfSpecialSubstrings_Optimal(String s) {
         int[] lastSeen = new int[26];
         Arrays.fill(lastSeen, -1);
-
         int count = 0;
-        int left = 0;
-
-        for (int right = 0; right < s.length(); right++) {
+        int left = 0,right = 0,n = s.length();
+        while (right < n) {
             int idx = s.charAt(right) - 'a';
-
             // Jump 'left' past the previous occurrence of this character if it lies in the current window
             left = Math.max(left, lastSeen[idx] + 1);
             lastSeen[idx] = right;
-
             // All substrings ending at 'right' with start index in [left, right] are special
             count += (right - left + 1);
         }
-
         return count;
     }
+// using freq in the map
+    public static int countSubarray(String s){
+        int l=0,r=0,n=s.length();
+        int count = 0;
+        // char , freq
+        Map<Character,Integer> map = new HashMap<>();
+        while (r < n){
+            map.put(s.charAt(r),map.getOrDefault(s.charAt(r),0)+1);
+            while (map.get(s.charAt(r)) > 1){
+                map.put(s.charAt(l),map.get(s.charAt(l)) - 1);
+                if(map.get(s.charAt(l)) <= 0){
+                    map.remove(s.charAt(l));
+                }
+                l++;
+            }
+            count += r-l+1;
+            r++;
+        }
+        return count;
+    }
+
 
     /**
      * =============================================================================================

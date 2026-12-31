@@ -3,35 +3,11 @@ package strivers.binarytrees.medium;
 import strivers.binarytrees.TreeNode;
 import java.util.LinkedList;
 import java.util.Queue;
-
+/*
+104. Maximum Depth of Binary Tree
+https://leetcode.com/problems/maximum-depth-of-binary-tree/description/
+ */
 public class HeightBT {
-
-    public static void main(String[] args) {
-
-        // Creating a sample binary tree
-        /*
-                   1
-                 /   \
-                2     3
-               / \
-              4   5
-        */
-
-        // Root node
-        TreeNode root = new TreeNode(1);
-
-        // Building left & right subtree
-        root.left = new TreeNode(2);
-        root.right = new TreeNode(3);
-
-        // Extending left subtree
-        root.left.left = new TreeNode(4);
-        root.left.right = new TreeNode(5);
-
-        // Calling recursive height calculation
-        System.out.println(heightBT(root));
-    }
-
     /**
      * ==================================================================
      * 🔥 APPROACH 1: RECURSIVE HEIGHT OF BINARY TREE (DFS)
@@ -149,49 +125,64 @@ public class HeightBT {
      * ==================================================================
      */
     int maxDepth(TreeNode root) {
-
         // If tree is empty → height is 0
         if (root == null) {
             return 0;
         }
-
         // Queue to perform BFS (level order)
         Queue<TreeNode> q = new LinkedList<>();
-
         // Keep track of number of levels processed
         int level = 0;
-
         // Add root to start BFS
         q.add(root);
-
         // Process until queue becomes empty
         while (!q.isEmpty()) {
-
             // Number of nodes at the current level
             int size = q.size();
-
             // Process all nodes in the current level
             for (int i = 0; i < size; i++) {
-
                 // Remove one node from queue
                 TreeNode front = q.poll();
-
                 // Add left child
                 if (front.left != null) {
                     q.add(front.left);
                 }
-
                 // Add right child
                 if (front.right != null) {
                     q.add(front.right);
                 }
             }
-
             // After processing the entire level, increase depth count
             level++;
         }
-
         // Level now represents the height of the tree
         return level;
+    }
+
+
+    public static void main(String[] args) {
+
+        // Creating a sample binary tree
+        /*
+                   1
+                 /   \
+                2     3
+               / \
+              4   5
+        */
+
+        // Root node
+        TreeNode root = new TreeNode(1);
+
+        // Building left & right subtree
+        root.left = new TreeNode(2);
+        root.right = new TreeNode(3);
+
+        // Extending left subtree
+        root.left.left = new TreeNode(4);
+        root.left.right = new TreeNode(5);
+
+        // Calling recursive height calculation
+        System.out.println(heightBT(root));
     }
 }

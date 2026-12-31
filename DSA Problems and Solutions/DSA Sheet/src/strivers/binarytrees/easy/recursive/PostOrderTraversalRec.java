@@ -1,10 +1,13 @@
-package strivers.binarytrees.easy;
+package strivers.binarytrees.easy.recursive;
 
 import strivers.binarytrees.TreeNode;
 
 import java.util.ArrayList;
 import java.util.List;
-
+/*
+145. Binary Tree Postorder Traversal
+https://leetcode.com/problems/binary-tree-postorder-traversal/description/
+ */
 public class PostOrderTraversalRec {
 
     public static void main(String[] args) {

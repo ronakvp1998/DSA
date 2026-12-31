@@ -1,10 +1,13 @@
-package strivers.binarytrees.easy;
+package strivers.binarytrees.easy.recursive;
 
 import strivers.binarytrees.TreeNode;
 
 import java.util.ArrayList;
 import java.util.List;
-
+/*
+94. Binary Tree Inorder Traversal
+https://leetcode.com/problems/binary-tree-inorder-traversal/description/
+ */
 public class InOrderTraversalRec {
 
     public static void main(String[] args) {

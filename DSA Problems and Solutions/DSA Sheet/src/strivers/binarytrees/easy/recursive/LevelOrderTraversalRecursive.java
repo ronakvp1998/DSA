@@ -1,47 +1,14 @@
-package strivers.binarytrees.easy;
+package strivers.binarytrees.easy.recursive;
 
 import strivers.binarytrees.TreeNode;
 
 import java.util.LinkedList;
 import java.util.List;
-
+/*
+102. Binary Tree Level Order Traversal
+https://leetcode.com/problems/binary-tree-level-order-traversal/description/
+ */
 public class LevelOrderTraversalRecursive {
-
-    // Helper function to print elements of a list (just for display)
-    private static void printList(List<Integer> list) {
-        for (int num : list) {
-            System.out.print(num + " ");
-        }
-        System.out.println();
-    }
-
-    public static void main(String[] args) {
-
-        /*
-               Constructing the sample tree:
-                       1
-                     /   \
-                    2     3
-                   / \
-                  4   5
-        */
-        TreeNode root = new TreeNode(1);
-        root.left = new TreeNode(2);
-        root.right = new TreeNode(3);
-        root.left.left = new TreeNode(4);
-        root.left.right = new TreeNode(5);
-
-        // Calling the recursive level-order traversal
-        List<List<Integer>> result = levelOrderTraversalRecursively(root);
-
-        System.out.println("Level Order Traversal (Recursive):");
-
-        // Printing each level on a new line
-        for (List<Integer> level : result) {
-            printList(level);
-        }
-    }
-
     // ------------------------------------------------------------------------------
     //  APPROACH: DFS (Depth-First Search) + Level Tracking (Recursive Level-Order)
     // ------------------------------------------------------------------------------
@@ -107,5 +74,40 @@ public class LevelOrderTraversalRecursive {
 
         // Recursively visit right child:
         traverseLevel(node.right, level + 1, result);
+    }
+
+    // Helper function to print elements of a list (just for display)
+    private static void printList(List<Integer> list) {
+        for (int num : list) {
+            System.out.print(num + " ");
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+
+        /*
+               Constructing the sample tree:
+                       1
+                     /   \
+                    2     3
+                   / \
+                  4   5
+        */
+        TreeNode root = new TreeNode(1);
+        root.left = new TreeNode(2);
+        root.right = new TreeNode(3);
+        root.left.left = new TreeNode(4);
+        root.left.right = new TreeNode(5);
+
+        // Calling the recursive level-order traversal
+        List<List<Integer>> result = levelOrderTraversalRecursively(root);
+
+        System.out.println("Level Order Traversal (Recursive):");
+
+        // Printing each level on a new line
+        for (List<Integer> level : result) {
+            printList(level);
+        }
     }
 }

@@ -115,8 +115,8 @@ public class MinHeapImplementation {
         }
 
         // * 2. `extractMin()`: Remove and return the minimum element.
-        // When extracting, we swap the root with the last element, remove the
-        // last, and "bubble down" the new root.
+        // When extracting, we swap the root with the last element,
+        // remove the last, and "bubble down" the new root.
         public int extractMin() {
             if (size <= 0) return Integer.MAX_VALUE;
             if (size == 1) return heap[--size];
