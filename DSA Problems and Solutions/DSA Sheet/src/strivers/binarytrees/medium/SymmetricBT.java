@@ -1,8 +1,27 @@
 package strivers.binarytrees.medium;
 
 import strivers.binarytrees.TreeNode;
-
+/*
+101. Symmetric Tree
+https://leetcode.com/problems/symmetric-tree/description/
+ */
 public class SymmetricBT {
+
+    private static boolean isSymmetrical(TreeNode root1, TreeNode root2){
+        if(root1 == null || root2 == null){
+            return root1 == root2;
+        }
+        return (root1.val == root2.val)
+                && isSymmetrical(root1.left,root2.right)
+                && isSymmetrical(root1.right,root2.left);
+    }
+    private static boolean isSymmetric(TreeNode root){
+        if(root == null){
+            return true;
+        }
+        return isSymmetrical(root.left,root.right);
+    }
+
     public static void main(String[] args) {
 // Creating a sample binary tree
         TreeNode root = new TreeNode(1);
@@ -33,19 +52,5 @@ public class SymmetricBT {
         printInorder(root.left);
         System.out.print(root.val + " ");
         printInorder(root.right);
-    }
-    private static boolean isSymmetrical(TreeNode root1, TreeNode root2){
-        if(root1 == null || root2 == null){
-            return root1 == root2;
-        }
-        return (root1.val == root2.val)
-                && isSymmetrical(root1.left,root2.right)
-                && isSymmetrical(root1.right,root2.left);
-    }
-    private static boolean isSymmetric(TreeNode root){
-        if(root == null){
-            return true;
-        }
-        return isSymmetrical(root.left,root.right);
     }
 }

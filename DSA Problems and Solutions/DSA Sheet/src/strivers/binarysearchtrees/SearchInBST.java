@@ -2,7 +2,8 @@ package strivers.binarysearchtrees;
 
 import strivers.binarytrees.TreeNode;
 
-/**
+/** 700. Search in a Binary Search Tree
+ * https://leetcode.com/problems/search-in-a-binary-search-tree/description/
  * ============================================================================
  *                          PROBLEM STATEMENT
  * ============================================================================
@@ -37,40 +38,6 @@ import strivers.binarytrees.TreeNode;
  * ============================================================================
  */
 public class SearchInBST {
-
-    public static void main(String[] args) {
-        // --------------------------------------------------------------------
-        // STEP 1: Constructing a sample Binary Search Tree (BST)
-        // --------------------------------------------------------------------
-        // Root node of the BST
-        TreeNode root = new TreeNode(8);
-
-        // Level 1 children
-        root.left = new TreeNode(3);    // Left child of 8 (smaller than 8)
-        root.right = new TreeNode(10);  // Right child of 8 (greater than 8)
-
-        // Level 2 children
-        root.left.left = new TreeNode(1);   // Left child of 3
-        root.left.right = new TreeNode(6);  // Right child of 3
-        root.right.right = new TreeNode(14); // Right child of 10
-
-        // Level 3 children
-        root.left.right.left = new TreeNode(4);  // Left child of 6
-        root.left.right.right = new TreeNode(7); // Right child of 6
-        root.right.right.left = new TreeNode(13); // Left child of 14
-
-        // Value to search in the BST
-        int k = 6;
-
-        // --------------------------------------------------------------------
-        // STEP 2: Search the BST for value k
-        // --------------------------------------------------------------------
-        TreeNode result = searchBT(root, k);
-
-        // Printing the result (assuming k exists in the tree)
-        // NOTE: If k does not exist, result will be null
-        System.out.println(result.val);
-    }
 
     /**
      * ========================================================================
@@ -108,6 +75,48 @@ public class SearchInBST {
         // - root.val == val → value found
         return root;
     }
+
+    public TreeNode searchBST(TreeNode root, int val) {
+        while(root != null && root.val != val){
+            root = val < root.val ? root.left : root.right;
+        }
+        return root;
+    }
+
+    public static void main(String[] args) {
+        // --------------------------------------------------------------------
+        // STEP 1: Constructing a sample Binary Search Tree (BST)
+        // --------------------------------------------------------------------
+        // Root node of the BST
+        TreeNode root = new TreeNode(8);
+
+        // Level 1 children
+        root.left = new TreeNode(3);    // Left child of 8 (smaller than 8)
+        root.right = new TreeNode(10);  // Right child of 8 (greater than 8)
+
+        // Level 2 children
+        root.left.left = new TreeNode(1);   // Left child of 3
+        root.left.right = new TreeNode(6);  // Right child of 3
+        root.right.right = new TreeNode(14); // Right child of 10
+
+        // Level 3 children
+        root.left.right.left = new TreeNode(4);  // Left child of 6
+        root.left.right.right = new TreeNode(7); // Right child of 6
+        root.right.right.left = new TreeNode(13); // Left child of 14
+
+        // Value to search in the BST
+        int k = 6;
+
+        // --------------------------------------------------------------------
+        // STEP 2: Search the BST for value k
+        // --------------------------------------------------------------------
+        TreeNode result = searchBT(root, k);
+
+        // Printing the result (assuming k exists in the tree)
+        // NOTE: If k does not exist, result will be null
+        System.out.println(result.val);
+    }
+
 }
 
 /* ============================================================================
