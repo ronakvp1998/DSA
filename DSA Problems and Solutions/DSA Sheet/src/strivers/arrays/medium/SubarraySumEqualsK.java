@@ -45,6 +45,13 @@ package strivers.arrays.medium;
  * 4   |  2  |      16         |  16 - 7 = 9     | No                   | {0: 1, 3: 1, 7: 1, 14: 1, 16: 1}
  * ... and so on.
  * ============================================================================
+ *
+ * Sliding window doesn't work with negative numbers:
+ * The constraints allow -1000 <= nums[i] <= 1000.
+ * The atMost(k) - atMost(k - 1) sliding window trick only works when all elements are non-negative
+ * (because expanding right must always increase the sum, and shrinking left must always decrease it).
+ * With negative numbers, shrinking left can actually increase the sum, causing you to miss valid subarrays or loop out of bounds.
+ *
  */
 
 import java.util.Arrays;
@@ -118,6 +125,38 @@ public class SubarraySumEqualsK {
 
         return count;
     }
+
+    // is all the nums are positive then we can use the sliding window approach
+
+        public static int subarraySum(int[] nums, int k) {
+            if (k < 0) return 0;
+            return countAtMost(nums, k) - countAtMost(nums, k - 1);
+        }
+
+        // Counts all subarrays with sum <= target
+        private static int countAtMost(int[] nums, int target) {
+            if (target < 0) return 0;
+
+            int left = 0;
+            int currentSum = 0;
+            int count = 0;
+
+            for (int right = 0; right < nums.length; right++) {
+                currentSum += nums[right];
+
+                while (currentSum > target && left <= right) {
+                    currentSum -= nums[left];
+                    left++;
+                }
+
+                // Every subarray ending at 'right' and starting between 'left' and 'right' is valid
+                count += (right - left + 1);
+            }
+
+            return count;
+        }
+
+
 
     /**
      * ========================================================================

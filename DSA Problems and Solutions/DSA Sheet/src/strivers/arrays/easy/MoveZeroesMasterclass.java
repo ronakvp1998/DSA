@@ -35,6 +35,52 @@ import java.util.stream.Collectors;
 
 public class MoveZeroesMasterclass {
 
+
+    /**
+     * ============================================================================
+     * 2.2 PHASE 1: OPTIMAL APPROACH (Two Pointers / Swap Method)
+     * ============================================================================
+     * Detailed Intuition:
+     * To achieve the goal strictly in-place and minimize operations, we use a
+     * two-pointer approach.
+     * - The `insertPos` pointer keeps track of the furthest available index where
+     *   a non-zero element should be placed.
+     * - The `i` pointer iterates through the array.
+     * When we encounter a non-zero element at `i`, we swap it with the element at
+     * `insertPos`. By doing this, all non-zero elements are pushed to the front
+     * maintaining their relative order, and the zeros are naturally bubbled to
+     * the end. This approach handles the follow-up question by avoiding redundant
+     * writes (especially if the array contains mostly non-zero elements).
+     *
+     * Complexity Analysis:
+     * - Time Complexity: O(N) where N is the length of the array. We make a
+     *   single pass through the array.
+     * - Space Complexity: O(1) auxiliary space. The swapping is done purely
+     *   in-place, strictly satisfying the problem constraints.
+     */
+    public void moveZeroesOptimal(int[] nums) {
+        if (nums == null || nums.length <= 1) return;
+
+        int insertPos = 0;
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i] != 0) {
+                // Minor optimization: prevent unnecessary self-swaps if there are no preceding zeroes
+                if (i != insertPos) {
+                    swap(nums,i,insertPos);
+                }
+                insertPos++;
+            }
+        }
+    }
+
+
+    public static void swap(int nums[],int i,int j){
+        int temp = nums[i];
+        nums[i] = nums[j];
+        nums[j] = temp;
+    }
+
+
     /**
      * ============================================================================
      * 2.2 PHASE 3: ALTERNATIVE APPROACH 1 (Overwrite and Fill)
@@ -69,68 +115,6 @@ public class MoveZeroesMasterclass {
         // Step 2: Fill the remaining positions with zeros
         while (insertPos < nums.length) {
             nums[insertPos++] = 0;
-        }
-    }
-
-    // same approach
-    public static void moveZeroes(int[] nums) {
-        if(nums == null || nums.length == 0){
-            return;
-        }
-        int i=0,j=0;
-        while (j < nums.length){
-            if(nums[j] != 0){
-                swap(nums,i,j);
-            }
-            if(nums[i] != 0){
-                i++;
-            }
-            j++;
-        }
-    }
-
-    public static void swap(int nums[],int i,int j){
-        int temp = nums[i];
-        nums[i] = nums[j];
-        nums[j] = temp;
-    }
-
-    /**
-     * ============================================================================
-     * 2.2 PHASE 1: OPTIMAL APPROACH (Two Pointers / Swap Method)
-     * ============================================================================
-     * Detailed Intuition:
-     * To achieve the goal strictly in-place and minimize operations, we use a
-     * two-pointer approach.
-     * - The `insertPos` pointer keeps track of the furthest available index where
-     *   a non-zero element should be placed.
-     * - The `i` pointer iterates through the array.
-     * When we encounter a non-zero element at `i`, we swap it with the element at
-     * `insertPos`. By doing this, all non-zero elements are pushed to the front
-     * maintaining their relative order, and the zeros are naturally bubbled to
-     * the end. This approach handles the follow-up question by avoiding redundant
-     * writes (especially if the array contains mostly non-zero elements).
-     *
-     * Complexity Analysis:
-     * - Time Complexity: O(N) where N is the length of the array. We make a
-     *   single pass through the array.
-     * - Space Complexity: O(1) auxiliary space. The swapping is done purely
-     *   in-place, strictly satisfying the problem constraints.
-     */
-    public void moveZeroesOptimal(int[] nums) {
-        if (nums == null || nums.length <= 1) return;
-
-        int insertPos = 0;
-        for (int i = 0; i < nums.length; i++) {
-            if (nums[i] != 0) {
-                // Minor optimization: prevent unnecessary self-swaps if there are no preceding zeroes
-                if (i != insertPos) {
-                    int temp = nums[insertPos];
-                    nums[insertPos] = nums[i];
-                    nums[i] = temp;
-                }
-                insertPos++;
-            }
         }
     }
 
