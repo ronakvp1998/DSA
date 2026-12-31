@@ -4,6 +4,8 @@ out/
 !**/src/main/**/out/
 !**/src/test/**/out/
 
+src/practice
+
 ### Eclipse ###
 .apt_generated
 .classpath
